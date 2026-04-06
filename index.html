@@ -264,115 +264,6 @@
 </style>
 </head>
 <body>
-<a href="https://github.com/a-i-ron/human-author-provenance" target="_blank" id="patreon-btn">
-  GitHub
-</a>
-<style>
-  #patreon-btn {
-    position: fixed;
-    top: 18px;
-    right: 20px;
-    z-index: 999;
-    background: #24292e;
-    color: #fff;
-    font-family: 'Helvetica Neue', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 8px 14px;
-    border-radius: 4px;
-    opacity: 0.9;
-    transition: opacity 0.15s;
-  }
-  #patreon-btn:hover { opacity: 1; }
-</style>
-
-<div id="edit-hint" style="position:fixed;bottom:16px;left:16px;font-family:'Helvetica Neue',sans-serif;font-size:11px;color:#aaa;z-index:999;"><span style="opacity:0.7;">editing</span> &nbsp;·&nbsp; <span style="opacity:0.5;">Ctrl+S to save</span> &nbsp;·&nbsp; <button onclick="exitEditMode()" style="background:none;border:1px solid #aaa;color:#aaa;font-size:10px;font-family:'Helvetica Neue',sans-serif;padding:3px 9px;border-radius:3px;cursor:pointer;">done</button></div>
-
-<script>
-let editMode = false;
-
-function enterEditMode() {
-  editMode = true;
-  const elems = document.querySelectorAll('p, h1, h2, h3, h4, li, td, th, .venue-tag, .authors, blockquote');
-  elems.forEach(el => {
-    if (el.closest('#patreon-btn') || el.closest('#edit-hint')) return;
-    el.contentEditable = 'true';
-    el.spellcheck = true;
-    el._humanEditHandler = el._humanEditHandler || function() {
-      el.setAttribute('data-human-edited', 'true');
-    };
-    el.addEventListener('input', el._humanEditHandler);
-  });
-  const hint = document.getElementById('edit-hint');
-  hint.innerHTML = '<span style="opacity:0.7;">editing</span> &nbsp;·&nbsp; <span style="opacity:0.5;">Ctrl+S to save</span> &nbsp;·&nbsp; <button onclick="exitEditMode()" style="background:none;border:1px solid #aaa;color:#aaa;font-size:10px;font-family:\'Helvetica Neue\',sans-serif;padding:3px 9px;border-radius:3px;cursor:pointer;">done</button>';
-}
-
-async function exitEditMode() {
-  // Save first, then exit
-  await saveToFile(buildSaveHTML());
-  editMode = false;
-  const elems = document.querySelectorAll('p, h1, h2, h3, h4, li, td, th, .venue-tag, .authors, blockquote');
-  elems.forEach(el => {
-    el.contentEditable = 'false';
-    el.spellcheck = false;
-    if (el._humanEditHandler) el.removeEventListener('input', el._humanEditHandler);
-  });
-  const hint = document.getElementById('edit-hint');
-  hint.innerHTML = '<button onclick="enterEditMode()" id="edit-toggle" style="background:none;border:1px solid #ccc;color:#aaa;font-size:10px;font-family:\'Helvetica Neue\',sans-serif;padding:3px 9px;border-radius:3px;cursor:pointer;letter-spacing:0.04em;">✎ edit</button>';
-}
-
-function buildSaveHTML() {
-  const clone = document.documentElement.cloneNode(true);
-  clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-  // data-human-edited attributes are preserved in the clone — Claude must not modify these
-  return '<!DOCTYPE html>\n' + clone.outerHTML;
-}
-
-async function saveToFile(html) {
-  const hint = document.getElementById('edit-hint');
-  const prev = hint.innerHTML;
-  const filename = location.pathname.split('/').pop() || 'paper1-overview_v4.html';
-
-  // If served via localhost save server — POST directly to disk, no dialog
-  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
-    try {
-      const res = await fetch('/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/html', 'X-Filename': filename },
-        body: html
-      });
-      if (res.ok) {
-        hint.innerHTML = 'saved ✓';
-        setTimeout(() => { hint.innerHTML = prev; }, 2000);
-        return;
-      }
-    } catch (err) {
-      // server not running — fall through to download
-    }
-  }
-
-  // Fallback: download (open via localhost for seamless saves)
-  const blob = new Blob([html], { type: 'text/html' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  hint.innerHTML = 'downloaded &nbsp;·&nbsp; <span style="opacity:0.5;">run <code>python paper/serve.py</code> for seamless saves</span>';
-  setTimeout(() => { hint.innerHTML = prev; }, 6000);
-}
-
-// Ctrl+S → save (only in edit mode)
-document.addEventListener('keydown', e => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 's') {
-    e.preventDefault();
-    if (editMode) saveToFile(buildSaveHTML());
-  }
-});
-</script>
 
 <div class="venue-tag" spellcheck="true">Working Paper · For Review · April 2026</div>
 
@@ -381,10 +272,11 @@ A Process-Based Approach to Authorship Attestation</h1>
 
 <div class="authors" spellcheck="true">
   Aaron Kushner, Ph.D. &nbsp;·&nbsp;
-  <a href="mailto:aaron@a-i-ron.com">aaron@a-i-ron.com</a> &nbsp;·&nbsp;
+  <a href="mailto:aaron.m.kushner@gmail.com">aaron.m.kushner@gmail.com</a> &nbsp;·&nbsp;
   Human Author Provenance Project
 </div>
-<div style="font-family:'Helvetica Neue',sans-serif; font-size:12px; color:#999; margin-top:-20px; margin-bottom:32px;">Developed with: Claude (Anthropic)</div>
+<div style="font-family:'Helvetica Neue',sans-serif; font-size:12px; color:#999; margin-top:-20px; margin-bottom:8px;"><a href="https://github.com/a-i-ron/human-author-provenance" target="_blank" style="color:#3a6fa8;text-decoration:none;">github.com/a-i-ron/human-author-provenance</a></div>
+<div style="font-family:'Helvetica Neue',sans-serif; font-size:12px; color:#999; margin-bottom:32px;">Developed with: Claude (Anthropic)</div>
 
 <hr>
 
@@ -396,11 +288,9 @@ A Process-Based Approach to Authorship Attestation</h1>
 <h2 spellcheck="true">Abstract</h2>
 <div class="abstract">
   <p spellcheck="true">Large language models can now write — and write convincingly. A user can generate a plausible manuscript with minimal creative input, or produce text in the style of a real author and attribute it to them. The technology is a remarkable invention; it is also, for publishing, a genuine credibility problem. Post-hoc detection tools have emerged to address this, and they do useful work — but they operate probabilistically, are sensitive to writing style and native language, and can be circumvented. They answer a question about the output — and they answer it unreliably. A human writer whose prose is smooth and structured will score as AI-generated. An AI whose output is lightly edited by a human will score as human. Detection cannot see inside the writing session. It can only guess from the finished page.</p>
-  <p spellcheck="true" data-human-edited="true">We describe a different instrument: one that records the writing session itself. Human Author Provenance Plutonium Yttrium (HAPPY) is a voluntary system in which a purpose-built writing environment maintains a tamper-evident, cryptographically chained log of every editing operation performed during composition. Authors attest checkpoints by sealing <a href="https://en.wikipedia.org/wiki/SHA-2" style="color:#3a6fa8;">SHA-256</a><a href="#note-sha256" style="color:#888;font-size:11px;font-style:normal;font-family:'Helvetica Neue',sans-serif;text-decoration:none;vertical-align:super;">*</a> hashes of their content alongside session metadata into an immutable ledger.</p>
+  <p spellcheck="true" data-human-edited="true">We describe a different instrument: one that records the writing session itself. Human Author Provenance Plutonium Yttrium (HAPPY) is a voluntary system in which a purpose-built writing environment maintains a tamper-evident, cryptographically chained log of every editing operation performed during composition. Authors attest checkpoints by sealing SHA-256 hashes of their content alongside session metadata into an immutable ledger.</p>
   <p spellcheck="true">The resulting credential is a verifiable record of the process: that a human sat at a keyboard, typed this text, revised it in this sequence, over this much time. It makes no claim about quality, and it does not preclude AI assistance being noted separately. The system is opt-in and asks something real of authors — they must write in a specific environment. AuthorConsole is designed to make that ask as light as possible: browser-based, no account, no server, nothing transmitted. We present the system architecture, discuss threat models and limitations, and propose an open credential standard.</p>
 </div>
-
-<p id="note-sha256" style="font-family:'Helvetica Neue',sans-serif;font-size:12.5px;color:#777;margin-top:16px;margin-bottom:32px;line-height:1.6;" spellcheck="true"><span style="color:#aaa;margin-right:4px;">*</span> Not familiar with SHA-256? <a href="presentation.html" target="_blank" style="color:#3a6fa8;">Watch a short explainer</a> — a three-minute audiovisual introduction to how the algorithm works, generated with <em>presentaHTML</em>: a new method and tool I created for rapid generation of engaging audiovisual educational content from a plain-text script.</p>
 
 <div style="text-align:center;margin:36px 0 48px;">
   <a href="author-console.html" target="_blank" style="display:inline-block;background:#1a2a3a;border:1px solid #3a6fa8;color:#7ab0d8;font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-decoration:none;padding:12px 28px;border-radius:4px;transition:all 0.15s;" onmouseover="this.style.background='#2a3a4a';this.style.color='#a8d0f0'" onmouseout="this.style.background='#1a2a3a';this.style.color='#7ab0d8'">Try AuthorConsole →</a>
