@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provenance Certification for Human Authors — Overview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #fafaf8;
+    color: #1a1a1a;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+    line-height: 1.65;
+  }
+  .venue-tag {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: #111;
+  }
+  .authors {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+  .authors a { color: #3a6fa8; text-decoration: none; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  h2 {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  .abstract {
+    background: #f3f3ef;
+    border-left: 3px solid #3a6fa8;
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    font-size: 15px;
+  }
+  .abstract p:last-child { margin-bottom: 0; }
+
+  /* ── Figure ── */
+  .figure-wrap {
+    margin: 36px 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 28px 20px 20px;
+  }
+  .figure-caption {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12.5px;
+    color: #555;
+    margin-top: 16px;
+    text-align: justify;
+    line-height: 1.5;
+  }
+  .figure-caption strong { color: #333; }
+
+  /* SVG diagram */
+  svg text { font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+  /* Key points */
+  .points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .point {
+    background: #fff;
+    border: 1px solid #e0e0da;
+    border-radius: 5px;
+    padding: 14px 16px;
+  }
+  .point-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3a6fa8;
+    margin-bottom: 5px;
+  }
+  .point p { font-size: 13.5px; margin-bottom: 0; }
+
+  .collab-note {
+    margin-top: 40px;
+    font-size: 13px;
+    color: #777;
+    font-style: italic;
+    text-align: center;
+  }
+  .collab-note a { color: #3a6fa8; }
+
+  /* ── Pull quote ── */
+  .pullquote {
+    margin: 32px 0 36px;
+    padding: 20px 28px;
+    border-left: 4px solid #c8a96e;
+    background: #fdf8f0;
+    font-family: 'Georgia', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #444;
+    line-height: 1.6;
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-style: normal;
+    font-family: 'Helvetica Neue', sans-serif;
+    letter-spacing: 0.05em;
+    color: #888;
+  }
+
+  /* ── Appendix ── */
+  .appendix-section {
+    margin-top: 16px;
+    margin-bottom: 28px;
+  }
+  .appendix-section h3 {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3a6fa8;
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+  .appendix-section p, .appendix-section li {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+  }
+  .appendix-section ul {
+    margin: 8px 0 14px 20px;
+  }
+  .appendix-section ul li { margin-bottom: 5px; }
+
+  /* ── Enlarge hint ── */
+  .enlarge-hint { display: none; }
+
+  /* ── 3-col points grid ── */
+  .points-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  @media (max-width: 640px) { .points-3 { grid-template-columns: 1fr; } }
+
+  /* ── Revenue table ── */
+  .rev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    margin: 20px 0 28px;
+  }
+  .rev-table th {
+    background: #f0ece4;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid #ddd;
+  }
+  .rev-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .rev-table tr:last-child td { border-bottom: none; }
+  .rev-table .scenario-label { font-weight: 700; color: #3a6fa8; font-size: 12px; }
+  .rev-table .rev-num { font-family: 'Courier New', monospace; font-weight: 700; color: #1a1a1a; }
+
+  /* ── Roadmap ── */
+  .roadmap { margin: 24px 0 32px; }
+  .roadmap-phase {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .roadmap-marker {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #3a6fa8;
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .roadmap-content { flex: 1; }
+  .roadmap-phase-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3a6fa8;
+    margin-bottom: 4px;
+  }
+  .roadmap-phase-title {
+    font-size: 15px;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    font-family: 'Georgia', serif;
+  }
+  .roadmap-content p { font-size: 13.5px; color: #444; margin-bottom: 0; line-height: 1.6; }
+
+  /* ── SVG enlarge modal ── */
+  #svg-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    cursor: zoom-out;
+  }
+  #svg-modal.open { display: flex; }
+  #svg-modal svg {
+    width: 90vw;
+    max-width: 960px;
+    height: auto;
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  }
+</style>
+</head>
+<body>
+<a href="https://github.com/a-i-ron/human-author-provenance" target="_blank" id="patreon-btn">
+  GitHub
+</a>
+<style>
+  #patreon-btn {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 999;
+    background: #24292e;
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    opacity: 0.9;
+    transition: opacity 0.15s;
+  }
+  #patreon-btn:hover { opacity: 1; }
+</style>
+
+<div id="edit-hint" style="position:fixed;bottom:16px;left:16px;font-family:'Helvetica Neue',sans-serif;font-size:11px;color:#aaa;z-index:999;"><span style="opacity:0.7;">editing</span> &nbsp;·&nbsp; <span style="opacity:0.5;">Ctrl+S to save</span> &nbsp;·&nbsp; <button onclick="exitEditMode()" style="background:none;border:1px solid #aaa;color:#aaa;font-size:10px;font-family:'Helvetica Neue',sans-serif;padding:3px 9px;border-radius:3px;cursor:pointer;">done</button></div>
+
+<script>
+let editMode = false;
+
+function enterEditMode() {
+  editMode = true;
+  const elems = document.querySelectorAll('p, h1, h2, h3, h4, li, td, th, .venue-tag, .authors, blockquote');
+  elems.forEach(el => {
+    if (el.closest('#patreon-btn') || el.closest('#edit-hint')) return;
+    el.contentEditable = 'true';
+    el.spellcheck = true;
+    el._humanEditHandler = el._humanEditHandler || function() {
+      el.setAttribute('data-human-edited', 'true');
+    };
+    el.addEventListener('input', el._humanEditHandler);
+  });
+  const hint = document.getElementById('edit-hint');
+  hint.innerHTML = '<span style="opacity:0.7;">editing</span> &nbsp;·&nbsp; <span style="opacity:0.5;">Ctrl+S to save</span> &nbsp;·&nbsp; <button onclick="exitEditMode()" style="background:none;border:1px solid #aaa;color:#aaa;font-size:10px;font-family:\'Helvetica Neue\',sans-serif;padding:3px 9px;border-radius:3px;cursor:pointer;">done</button>';
+}
+
+async function exitEditMode() {
+  // Save first, then exit
+  await saveToFile(buildSaveHTML());
+  editMode = false;
+  const elems = document.querySelectorAll('p, h1, h2, h3, h4, li, td, th, .venue-tag, .authors, blockquote');
+  elems.forEach(el => {
+    el.contentEditable = 'false';
+    el.spellcheck = false;
+    if (el._humanEditHandler) el.removeEventListener('input', el._humanEditHandler);
+  });
+  const hint = document.getElementById('edit-hint');
+  hint.innerHTML = '<button onclick="enterEditMode()" id="edit-toggle" style="background:none;border:1px solid #ccc;color:#aaa;font-size:10px;font-family:\'Helvetica Neue\',sans-serif;padding:3px 9px;border-radius:3px;cursor:pointer;letter-spacing:0.04em;">✎ edit</button>';
+}
+
+function buildSaveHTML() {
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+  // data-human-edited attributes are preserved in the clone — Claude must not modify these
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+
+async function saveToFile(html) {
+  const hint = document.getElementById('edit-hint');
+  const prev = hint.innerHTML;
+  const filename = location.pathname.split('/').pop() || 'paper1-overview_v4.html';
+
+  // If served via localhost save server — POST directly to disk, no dialog
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    try {
+      const res = await fetch('/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/html', 'X-Filename': filename },
+        body: html
+      });
+      if (res.ok) {
+        hint.innerHTML = 'saved ✓';
+        setTimeout(() => { hint.innerHTML = prev; }, 2000);
+        return;
+      }
+    } catch (err) {
+      // server not running — fall through to download
+    }
+  }
+
+  // Fallback: download (open via localhost for seamless saves)
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  hint.innerHTML = 'downloaded &nbsp;·&nbsp; <span style="opacity:0.5;">run <code>python paper/serve.py</code> for seamless saves</span>';
+  setTimeout(() => { hint.innerHTML = prev; }, 6000);
+}
+
+// Ctrl+S → save (only in edit mode)
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+    e.preventDefault();
+    if (editMode) saveToFile(buildSaveHTML());
+  }
+});
+</script>
+
+<div class="venue-tag" spellcheck="true">Working Paper · For Review · April 2026</div>
+
+<h1 spellcheck="true">Provenance Certification for Human Authors:<br>
+A Process-Based Approach to Authorship Attestation</h1>
+
+<div class="authors" spellcheck="true">
+  Aaron Kushner, Ph.D. &nbsp;·&nbsp;
+  <a href="mailto:aaron@a-i-ron.com">aaron@a-i-ron.com</a> &nbsp;·&nbsp;
+  Human Author Provenance Project
+</div>
+<div style="font-family:'Helvetica Neue',sans-serif; font-size:12px; color:#999; margin-top:-20px; margin-bottom:32px;">Developed with: Claude (Anthropic)</div>
+
+<hr>
+
+<div class="pullquote">
+  "I don't write like AI; AI writes like me."<sup><a href="#ref1" title="Bartz, NYT, March 25 2026" style="color:#888;font-size:11px;font-style:normal;font-family:'Helvetica Neue',sans-serif;">[1]</a></sup>
+  <cite>— Andrea Bartz, <em>The New York Times</em>, March 25, 2026. Bartz reported that her own prose — written without AI assistance — was flagged as 82% AI-generated by leading detection tools. The false-positive problem she describes is the starting point for this paper.</cite>
+</div>
+
+<h2 spellcheck="true">Abstract</h2>
+<div class="abstract">
+  <p spellcheck="true">Large language models can now write — and write convincingly. A user can generate a plausible manuscript with minimal creative input, or produce text in the style of a real author and attribute it to them. The technology is a remarkable invention; it is also, for publishing, a genuine credibility problem. Post-hoc detection tools have emerged to address this, and they do useful work — but they operate probabilistically, are sensitive to writing style and native language, and can be circumvented. They answer a question about the output — and they answer it unreliably. A human writer whose prose is smooth and structured will score as AI-generated. An AI whose output is lightly edited by a human will score as human. Detection cannot see inside the writing session. It can only guess from the finished page.</p>
+  <p spellcheck="true" data-human-edited="true">We describe a different instrument: one that records the writing session itself. Human Author Provenance Plutonium Yttrium (HAPPY) is a voluntary system in which a purpose-built writing environment maintains a tamper-evident, cryptographically chained log of every editing operation performed during composition. Authors attest checkpoints by sealing <a href="https://en.wikipedia.org/wiki/SHA-2" style="color:#3a6fa8;">SHA-256</a><a href="#note-sha256" style="color:#888;font-size:11px;font-style:normal;font-family:'Helvetica Neue',sans-serif;text-decoration:none;vertical-align:super;">*</a> hashes of their content alongside session metadata into an immutable ledger.</p>
+  <p spellcheck="true">The resulting credential is a verifiable record of the process: that a human sat at a keyboard, typed this text, revised it in this sequence, over this much time. It makes no claim about quality, and it does not preclude AI assistance being noted separately. The system is opt-in and asks something real of authors — they must write in a specific environment. AuthorConsole is designed to make that ask as light as possible: browser-based, no account, no server, nothing transmitted. We present the system architecture, discuss threat models and limitations, and propose an open credential standard.</p>
+</div>
+
+<p id="note-sha256" style="font-family:'Helvetica Neue',sans-serif;font-size:12.5px;color:#777;margin-top:16px;margin-bottom:32px;line-height:1.6;" spellcheck="true"><span style="color:#aaa;margin-right:4px;">*</span> Not familiar with SHA-256? <a href="presentation.html" target="_blank" style="color:#3a6fa8;">Watch a short explainer</a> — a three-minute audiovisual introduction to how the algorithm works, generated with <em>presentaHTML</em>: a new method and tool I created for rapid generation of engaging audiovisual educational content from a plain-text script.</p>
+
+<div style="text-align:center;margin:36px 0 48px;">
+  <a href="author-console.html" target="_blank" style="display:inline-block;background:#1a2a3a;border:1px solid #3a6fa8;color:#7ab0d8;font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-decoration:none;padding:12px 28px;border-radius:4px;transition:all 0.15s;" onmouseover="this.style.background='#2a3a4a';this.style.color='#a8d0f0'" onmouseout="this.style.background='#1a2a3a';this.style.color='#7ab0d8'">Try AuthorConsole →</a>
+  <div style="font-family:'Helvetica Neue',sans-serif;font-size:11px;color:#666;margin-top:10px;">Browser-based · no account · nothing transmitted</div>
+</div>
+
+<h2 spellcheck="true">Figure 1 — The Writing Environment</h2>
+<div class="figure-wrap">
+
+  <div style="font-family:'Helvetica Neue',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#bbb; margin-bottom:10px;">A — Dark Literary</div>
+  <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:4px;overflow:hidden;">
+    <rect width="800" height="500" fill="#0e0e0f"></rect>
+    <rect x="0" y="0" width="800" height="44" fill="#161618"></rect>
+    <line x1="0" y1="44" x2="800" y2="44" stroke="rgba(255,255,255,0.07)" stroke-width="1"></line>
+    <text x="16" y="27" font-size="15" fill="#c8a96e" font-family="Georgia, serif" letter-spacing="0.04em">AuthorConsole</text>
+    <text x="152" y="27" font-size="12" fill="#5a5855" font-style="italic" font-family="Georgia, serif">· digital provenance</text>
+    <line x1="290" y1="12" x2="290" y2="32" stroke="rgba(255,255,255,0.07)" stroke-width="1"></line>
+    <text x="302" y="27" font-size="12" fill="#e8e6e0">On the Credibility of Human Writing</text>
+    <line x1="302" y1="31" x2="490" y2="31" stroke="rgba(255,255,255,0.13)" stroke-width="1"></line>
+    <line x1="510" y1="12" x2="510" y2="32" stroke="rgba(255,255,255,0.07)" stroke-width="1"></line>
+    <rect x="520" y="15" width="92" height="16" rx="8" fill="#1e1e21" stroke="rgba(255,255,255,0.07)" stroke-width="1"></rect>
+    <circle cx="531" cy="23" r="3.5" fill="#5aab7a"></circle>
+    <text x="539" y="27" font-size="9.5" fill="#9a9790" font-family="'Courier New', monospace">Recording</text>
+    <text x="626" y="27" font-size="10" fill="#5a5855" font-family="'Courier New', monospace">412 words</text>
+    <rect x="690" y="10" width="92" height="24" rx="4" fill="#8b6f3a"></rect>
+    <text x="736" y="26" text-anchor="middle" font-size="11" fill="#c8a96e" font-weight="700" letter-spacing="0.06em">ATTEST ✦</text>
+    <rect x="0" y="44" width="580" height="456" fill="#0e0e0f"></rect>
+    <text x="88" y="110" font-size="18" fill="#e8e6e0" font-family="Georgia, serif">The question is not whether the text looks</text>
+    <text x="88" y="143" font-size="18" fill="#e8e6e0" font-family="Georgia, serif">human — it does, almost always, now. The</text>
+    <text x="88" y="176" font-size="18" fill="#e8e6e0" font-family="Georgia, serif">question is whether a human produced it.</text>
+    <line x1="371" y1="183" x2="371" y2="201" stroke="#c8a96e" stroke-width="2"></line>
+    <text x="88" y="230" font-size="18" fill="#9a9790" font-family="Georgia, serif" font-style="italic">These are different questions. The first</text>
+    <text x="88" y="263" font-size="18" fill="#9a9790" font-family="Georgia, serif" font-style="italic">is about surface. The second is about</text>
+    <text x="88" y="296" font-size="18" fill="#9a9790" font-family="Georgia, serif" font-style="italic">provenance.</text>
+    <rect x="580" y="44" width="220" height="456" fill="#161618"></rect>
+    <line x1="580" y1="44" x2="580" y2="500" stroke="rgba(255,255,255,0.07)" stroke-width="1"></line>
+    <text x="600" y="76" font-size="9.5" fill="#5a5855" font-weight="700" letter-spacing="0.14em">PROVENANCE CHAIN</text>
+    <rect x="596" y="90" width="188" height="68" rx="4" fill="#1e1e21" stroke="rgba(255,255,255,0.07)" stroke-width="1"></rect>
+    <rect x="596" y="90" width="188" height="22" rx="4" fill="#2a4a38"></rect>
+    <rect x="596" y="104" width="188" height="8" fill="#2a4a38"></rect>
+    <text x="606" y="105" font-size="10" fill="#5aab7a" font-weight="600">✓ Checkpoint #1</text>
+    <text x="606" y="123" font-size="9" fill="#9a9790">11:04am · 847 keystrokes</text>
+    <text x="606" y="138" font-size="9" fill="#5a5855" font-family="'Courier New', monospace">a3f9…c12e</text>
+    <text x="606" y="152" font-size="9" fill="#5a5855">18 min · 0 pastes</text>
+    <rect x="596" y="170" width="188" height="68" rx="4" fill="#1e1e21" stroke="rgba(255,255,255,0.07)" stroke-width="1"></rect>
+    <rect x="596" y="170" width="188" height="22" rx="4" fill="#2a4a38"></rect>
+    <rect x="596" y="184" width="188" height="8" fill="#2a4a38"></rect>
+    <text x="606" y="185" font-size="10" fill="#5aab7a" font-weight="600">✓ Checkpoint #2</text>
+    <text x="606" y="203" font-size="9" fill="#9a9790">11:34am · 1,203 keystrokes</text>
+    <text x="606" y="218" font-size="9" fill="#5a5855" font-family="'Courier New', monospace">7d2a…88bf</text>
+    <text x="606" y="232" font-size="9" fill="#5a5855">29 min · 1 paste noted</text>
+    <rect x="596" y="250" width="188" height="58" rx="4" fill="#1a2a1a" stroke="#2a4a28" stroke-width="1" stroke-dasharray="3,2"></rect>
+    <text x="606" y="270" font-size="10" fill="#5aab7a" font-style="italic">● Active session</text>
+    <text x="606" y="285" font-size="9" fill="#9a9790">41 min elapsed · 1,891 keystrokes</text>
+    <rect x="596" y="440" width="188" height="32" rx="4" fill="#1e1e21" stroke="rgba(255,255,255,0.13)" stroke-width="1"></rect>
+    <text x="690" y="460" text-anchor="middle" font-size="11" fill="#9a9790" letter-spacing="0.06em">EXPORT CREDENTIAL</text>
+    <!-- Sidebar collapse tab -->
+    <rect x="570" y="228" width="14" height="28" rx="3" fill="#1e1e21" stroke="rgba(255,255,255,0.13)" stroke-width="1"></rect>
+    <text x="577" y="246" text-anchor="middle" font-size="11" fill="#5a5855">›</text>
+  </svg>
+
+  <div style="margin:24px 0 10px; font-family:'Helvetica Neue',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#bbb;">B — Classic Mac Tribute</div>
+  <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:4px;overflow:hidden;">
+    <pattern id="dots2" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c8c8c8"></rect><rect x="0" y="0" width="1" height="1" fill="#b0b0b0"></rect></pattern>
+    <rect width="800" height="500" fill="url(#dots2)"></rect>
+    <rect x="0" y="0" width="800" height="22" fill="#000"></rect>
+    <text x="8" y="15" font-size="13" fill="#fff" font-weight="bold">◆</text>
+    <text x="32" y="15" font-size="12" fill="#fff" font-weight="bold">File</text>
+    <text x="68" y="15" font-size="12" fill="#fff" font-weight="bold">Edit</text>
+    <text x="104" y="15" font-size="12" fill="#fff" font-weight="bold">Attest</text>
+    <text x="156" y="15" font-size="12" fill="#fff" font-weight="bold">Chain</text>
+    <text x="650" y="15" font-size="11" fill="#fff">3:47 PM</text>
+    <rect x="52" y="36" width="700" height="448" fill="#666"></rect>
+    <rect x="48" y="32" width="700" height="448" fill="#fff" stroke="#000" stroke-width="1.5"></rect>
+    <rect x="48" y="32" width="700" height="20" fill="#000"></rect>
+    <rect x="56" y="36" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.5"></rect>
+    <line x1="58" y1="38" x2="66" y2="46" stroke="#fff" stroke-width="1"></line>
+    <line x1="66" y1="38" x2="58" y2="46" stroke="#fff" stroke-width="1"></line>
+    <rect x="74" y="36" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.5"></rect>
+    <line x1="76" y1="42" x2="84" y2="42" stroke="#fff" stroke-width="1"></line>
+    <line x1="80" y1="38" x2="80" y2="46" stroke="#fff" stroke-width="1"></line>
+    <text x="398" y="46" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" letter-spacing="0.04em">AuthorConsole — On the Credibility of Human Writing</text>
+    <rect x="48" y="52" width="700" height="28" fill="#e8e8e8" stroke="#000" stroke-width="0.5"></rect>
+    <line x1="48" y1="80" x2="748" y2="80" stroke="#000" stroke-width="1"></line>
+    <circle cx="70" cy="66" r="5" fill="#000"></circle>
+    <circle cx="70" cy="66" r="3" fill="#4a4"></circle>
+    <text x="82" y="70" font-size="10" fill="#000" font-family="'Courier New', monospace">● RECORDING</text>
+    <line x1="190" y1="56" x2="190" y2="76" stroke="#bbb" stroke-width="1"></line>
+    <text x="200" y="70" font-size="10" fill="#555" font-family="'Courier New', monospace">412 words  ·  3 checkpoints</text>
+    <rect x="620" y="57" width="110" height="18" fill="#000"></rect>
+    <text x="675" y="70" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold" letter-spacing="0.08em">✦  ATTEST NOW</text>
+    <rect x="48" y="80" width="560" height="370" fill="#fff"></rect>
+    <rect x="48" y="80" width="560" height="16" fill="#e0e0e0"></rect>
+    <line x1="48" y1="96" x2="608" y2="96" stroke="#aaa" stroke-width="0.5"></line>
+    <line x1="148" y1="84" x2="148" y2="96" stroke="#888" stroke-width="1"></line>
+    <line x1="348" y1="84" x2="348" y2="96" stroke="#888" stroke-width="1"></line>
+    <line x1="548" y1="84" x2="548" y2="96" stroke="#888" stroke-width="1"></line>
+    <text x="108" y="132" font-size="14" fill="#000" font-family="Georgia, serif">The question is not whether the text looks human —</text>
+    <text x="108" y="153" font-size="14" fill="#000" font-family="Georgia, serif">it does, almost always, now. The question is whether</text>
+    <text x="108" y="174" font-size="14" fill="#000" font-family="Georgia, serif">a human produced it.</text>
+    <rect x="282" y="179" width="8" height="14" fill="#000"></rect>
+    <text x="108" y="210" font-size="14" fill="#000" font-family="Georgia, serif">These are different questions. The first is about</text>
+    <text x="108" y="231" font-size="14" fill="#000" font-family="Georgia, serif">surface. The second is about provenance.</text>
+    <rect x="594" y="96" width="14" height="354" fill="#e0e0e0" stroke="#888" stroke-width="1"></rect>
+    <rect x="594" y="96" width="14" height="14" fill="#888"></rect>
+    <rect x="594" y="436" width="14" height="14" fill="#888"></rect>
+    <rect x="596" y="120" width="10" height="32" rx="1" fill="#666"></rect>
+    <rect x="48" y="450" width="700" height="30" fill="#e8e8e8" stroke="#000" stroke-width="0.5"></rect>
+    <line x1="48" y1="450" x2="748" y2="450" stroke="#000" stroke-width="1"></line>
+    <text x="60" y="469" font-size="10" fill="#555" font-family="'Courier New', monospace">Chain: 2 checkpoints verified  ·  Last: a3f9…c12e  ·  Session: 41 min</text>
+    <rect x="608" y="80" width="140" height="370" fill="#f0f0f0" stroke="#000" stroke-width="0.5"></rect>
+    <line x1="608" y1="80" x2="608" y2="450" stroke="#888" stroke-width="1"></line>
+    <rect x="608" y="80" width="140" height="16" fill="#888"></rect>
+    <text x="678" y="92" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold" letter-spacing="0.06em">CHAIN LOG</text>
+    <rect x="614" y="104" width="128" height="52" fill="#fff" stroke="#888" stroke-width="1"></rect>
+    <text x="620" y="117" font-size="9" fill="#000" font-weight="bold">Checkpoint #1</text>
+    <text x="620" y="130" font-size="8" fill="#555" font-family="'Courier New', monospace">a3f9…c12e</text>
+    <text x="620" y="143" font-size="8" fill="#555">11:04am · 18 min · 847 keys</text>
+    <rect x="614" y="164" width="128" height="52" fill="#fff" stroke="#888" stroke-width="1"></rect>
+    <text x="620" y="177" font-size="9" fill="#000" font-weight="bold">Checkpoint #2</text>
+    <text x="620" y="190" font-size="8" fill="#555" font-family="'Courier New', monospace">7d2a…88bf</text>
+    <text x="620" y="203" font-size="8" fill="#555">11:34am · 29 min · 1,203 keys</text>
+    <rect x="614" y="224" width="128" height="40" fill="#e8f8e8" stroke="#448844" stroke-width="1" stroke-dasharray="3,2"></rect>
+    <text x="620" y="238" font-size="9" fill="#226622" font-weight="bold">● Active</text>
+    <text x="620" y="251" font-size="8" fill="#448844">41 min · 1,891 keys</text>
+    <!-- Sidebar collapse tab (Mac style) -->
+    <rect x="602" y="232" width="10" height="24" rx="2" fill="#ddd" stroke="#888" stroke-width="1"></rect>
+    <text x="607" y="248" text-anchor="middle" font-size="10" fill="#555">›</text>
+  </svg>
+
+  <div style="margin:24px 0 10px; font-family:'Helvetica Neue',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#bbb;">C — Warm Manuscript</div>
+  <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:4px;overflow:hidden;">
+    <rect width="800" height="500" fill="#f5f2ec"></rect>
+    <rect x="0" y="0" width="800" height="48" fill="#fff"></rect>
+    <line x1="0" y1="48" x2="800" y2="48" stroke="#e0dcd4" stroke-width="1"></line>
+    <text x="24" y="30" font-size="16" fill="#2a1f0e" font-family="Georgia, serif" letter-spacing="0.02em">AuthorConsole</text>
+    <text x="154" y="30" font-size="12" fill="#c8a96e" font-family="Georgia, serif" font-style="italic">· Human Author Provenance</text>
+    <line x1="370" y1="12" x2="370" y2="36" stroke="#e0dcd4" stroke-width="1"></line>
+    <text x="384" y="30" font-size="13" fill="#5a4a38">On the Credibility of Human Writing</text>
+    <circle cx="614" cy="24" r="5" fill="#5aab7a"></circle>
+    <text x="626" y="29" font-size="11" fill="#8a7a6a" font-family="'Courier New', monospace">recording</text>
+    <line x1="710" y1="12" x2="710" y2="36" stroke="#e0dcd4" stroke-width="1"></line>
+    <rect x="722" y="12" width="62" height="24" rx="12" fill="#c8a96e"></rect>
+    <text x="753" y="28" text-anchor="middle" font-size="11" fill="#fff" font-weight="700" letter-spacing="0.04em">Attest ✦</text>
+    <rect x="0" y="48" width="590" height="452" fill="#f5f2ec"></rect>
+    <rect x="76" y="68" width="438" height="414" rx="2" fill="rgba(0,0,0,0.06)"></rect>
+    <rect x="72" y="64" width="438" height="414" rx="2" fill="#fffef9" stroke="#e8e2d8" stroke-width="1"></rect>
+    <line x1="72" y1="108" x2="510" y2="108" stroke="#f0ebe0" stroke-width="1"></line>
+    <line x1="72" y1="150" x2="510" y2="150" stroke="#f0ebe0" stroke-width="1"></line>
+    <line x1="72" y1="192" x2="510" y2="192" stroke="#f0ebe0" stroke-width="1"></line>
+    <line x1="72" y1="234" x2="510" y2="234" stroke="#f0ebe0" stroke-width="1"></line>
+    <line x1="72" y1="276" x2="510" y2="276" stroke="#f0ebe0" stroke-width="1"></line>
+    <line x1="72" y1="318" x2="510" y2="318" stroke="#f0ebe0" stroke-width="1"></line>
+    <text x="110" y="133" font-size="17" fill="#2a1f0e" font-family="Georgia, serif">The question is not whether the text</text>
+    <text x="110" y="166" font-size="17" fill="#2a1f0e" font-family="Georgia, serif">looks human — it does, almost always,</text>
+    <text x="110" y="199" font-size="17" fill="#2a1f0e" font-family="Georgia, serif">now. The question is whether a human</text>
+    <text x="110" y="232" font-size="17" fill="#2a1f0e" font-family="Georgia, serif">produced it.</text>
+    <line x1="298" y1="236" x2="298" y2="252" stroke="#c8a96e" stroke-width="2"></line>
+    <text x="110" y="272" font-size="17" fill="#8a7a6a" font-family="Georgia, serif" font-style="italic">These are different questions. The first</text>
+    <text x="110" y="305" font-size="17" fill="#8a7a6a" font-family="Georgia, serif" font-style="italic">is about surface. The second is about</text>
+    <text x="110" y="338" font-size="17" fill="#8a7a6a" font-family="Georgia, serif" font-style="italic">provenance.</text>
+    <rect x="590" y="48" width="210" height="452" fill="#fff"></rect>
+    <line x1="590" y1="48" x2="590" y2="500" stroke="#e0dcd4" stroke-width="1"></line>
+    <text x="610" y="80" font-size="9" fill="#c8a96e" font-weight="700" letter-spacing="0.14em">PROVENANCE CHAIN</text>
+    <line x1="610" y1="88" x2="782" y2="88" stroke="#f0e8d8" stroke-width="1"></line>
+    <rect x="608" y="96" width="184" height="64" rx="3" fill="#f9f7f2" stroke="#e8e2d8" stroke-width="1"></rect>
+    <rect x="608" y="96" width="184" height="20" rx="3" fill="#e8f0e8"></rect>
+    <rect x="608" y="108" width="184" height="8" fill="#e8f0e8"></rect>
+    <text x="618" y="110" font-size="10" fill="#2a6a3a" font-weight="600">✓ Checkpoint #1</text>
+    <text x="618" y="127" font-size="9" fill="#8a7a6a">11:04am · 18 min · 847 keys</text>
+    <text x="618" y="141" font-size="8.5" fill="#b0a898" font-family="'Courier New', monospace">a3f9…c12e · 0 pastes</text>
+    <rect x="608" y="170" width="184" height="64" rx="3" fill="#f9f7f2" stroke="#e8e2d8" stroke-width="1"></rect>
+    <rect x="608" y="170" width="184" height="20" rx="3" fill="#e8f0e8"></rect>
+    <rect x="608" y="182" width="184" height="8" fill="#e8f0e8"></rect>
+    <text x="618" y="184" font-size="10" fill="#2a6a3a" font-weight="600">✓ Checkpoint #2</text>
+    <text x="618" y="201" font-size="9" fill="#8a7a6a">11:34am · 29 min · 1,203 keys</text>
+    <text x="618" y="215" font-size="8.5" fill="#b0a898" font-family="'Courier New', monospace">7d2a…88bf · 1 paste noted</text>
+    <rect x="608" y="244" width="184" height="56" rx="3" fill="#f4faf4" stroke="#b8d8b8" stroke-width="1" stroke-dasharray="4,2"></rect>
+    <text x="618" y="262" font-size="10" fill="#5aab7a" font-style="italic">● active session</text>
+    <text x="618" y="277" font-size="9" fill="#8aaa8a">41 min elapsed · 1,891 keystrokes</text>
+    <line x1="590" y1="454" x2="800" y2="454" stroke="#e0dcd4" stroke-width="1"></line>
+    <rect x="608" y="460" width="184" height="30" rx="4" fill="#f5f2ec" stroke="#e0dcd4" stroke-width="1"></rect>
+    <text x="700" y="479" text-anchor="middle" font-size="10" fill="#8a7a6a" letter-spacing="0.06em">Export Credential →</text>
+    <!-- Sidebar collapse tab (warm style) -->
+    <rect x="583" y="232" width="11" height="28" rx="3" fill="#fff" stroke="#e0dcd4" stroke-width="1"></rect>
+    <text x="588" y="250" text-anchor="middle" font-size="11" fill="#c8a96e">›</text>
+  </svg>
+
+  <div style="margin:24px 0 10px; font-family:'Helvetica Neue',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#bbb;">D — Focus Mode</div>
+  <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:4px;overflow:hidden;">
+    <!-- Clean writing surface — no sidebar, no toolbar clutter -->
+    <rect width="800" height="500" fill="#0e0e0f"></rect>
+
+    <!-- Body text — full width, distraction-free -->
+    <text x="140" y="120" font-size="18" fill="#e8e6e0" font-family="Georgia, serif">The question is not whether the text looks</text>
+    <text x="140" y="153" font-size="18" fill="#e8e6e0" font-family="Georgia, serif">human — it does, almost always, now. The</text>
+    <text x="140" y="186" font-size="18" fill="#e8e6e0" font-family="Georgia, serif">question is whether a human produced it.</text>
+    <!-- cursor -->
+    <line x1="424" y1="193" x2="424" y2="211" stroke="#c8a96e" stroke-width="2"></line>
+    <text x="140" y="240" font-size="18" fill="#9a9790" font-family="Georgia, serif" font-style="italic">These are different questions. The first</text>
+    <text x="140" y="273" font-size="18" fill="#9a9790" font-family="Georgia, serif" font-style="italic">is about surface. The second is about</text>
+    <text x="140" y="306" font-size="18" fill="#9a9790" font-family="Georgia, serif" font-style="italic">provenance.</text>
+
+    <!-- AC badge — upper right, minimal -->
+    <rect x="738" y="14" width="46" height="20" rx="10" fill="#1a1a1c" stroke="rgba(255,255,255,0.10)" stroke-width="1"></rect>
+    <circle cx="750" cy="24" r="3.5" fill="#5aab7a"></circle>
+    <text x="760" y="28" font-size="10" fill="#9a9790" font-family="'Helvetica Neue',sans-serif" font-weight="600">AC</text>
+
+    <!-- Modal overlay — dim -->
+    <rect width="800" height="500" fill="rgba(0,0,0,0.55)"></rect>
+
+    <!-- Popup dialog -->
+    <rect x="230" y="178" width="340" height="144" rx="8" fill="#1e1e21" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"></rect>
+    <!-- thin amber top accent -->
+    <rect x="230" y="178" width="340" height="4" rx="8" fill="#c8a96e"></rect>
+    <rect x="230" y="180" width="340" height="2" fill="#c8a96e"></rect>
+
+    <!-- Dialog text -->
+    <text x="400" y="216" text-anchor="middle" font-size="13" fill="#e8e6e0" font-family="'Helvetica Neue',sans-serif" font-weight="600">Before you close</text>
+    <text x="400" y="240" text-anchor="middle" font-size="11.5" fill="#9a9790" font-family="'Helvetica Neue',sans-serif">Please stamp an attestation</text>
+    <text x="400" y="256" text-anchor="middle" font-size="11.5" fill="#9a9790" font-family="'Helvetica Neue',sans-serif">before closing the editor.</text>
+    <text x="400" y="276" text-anchor="middle" font-size="10" fill="#5a5855" font-family="'Courier New',monospace">1,891 keystrokes unattested</text>
+
+    <!-- Buttons -->
+    <rect x="256" y="292" width="130" height="18" rx="3" fill="#2a2a2e" stroke="rgba(255,255,255,0.10)" stroke-width="1"></rect>
+    <text x="321" y="305" text-anchor="middle" font-size="10" fill="#9a9790" font-family="'Helvetica Neue',sans-serif">Close without stamping</text>
+
+    <rect x="414" y="288" width="130" height="26" rx="4" fill="#8b6f3a"></rect>
+    <text x="479" y="305" text-anchor="middle" font-size="11" fill="#c8a96e" font-weight="700" letter-spacing="0.06em" font-family="'Helvetica Neue',sans-serif">STAMP ✦</text>
+  </svg>
+
+  <div class="figure-caption">
+    <strong>Figure 1.</strong> Four design directions for the AuthorConsole writing environment. A–C show the standard view: project title bar, live recording indicator, Attest button, body text editor, and collapsible provenance chain sidebar (collapse arrow visible at sidebar edge). Themes are author-selectable; the underlying credential format is identical regardless of skin. <strong>D</strong> shows focus mode: the sidebar and chrome withdraw entirely, leaving a full writing surface with only a small <strong>AC ●</strong> badge in the corner to confirm recording is active. If the author attempts to close the editor with unattested keystrokes, a modal prompts them to stamp before leaving — ensuring the session is sealed into the provenance chain before the window closes.
+  </div>
+</div>
+
+<h2 spellcheck="true">Figure 2 — The Attestation Chain Protocol</h2>
+<div class="figure-wrap">
+  <svg viewBox="0 0 920 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#888"></path>
+      </marker>
+      <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#3a6fa8"></path>
+      </marker>
+    </defs>
+
+    <!-- Labels at top -->
+    <text x="85" y="56" text-anchor="middle" font-size="11" fill="#999">1. Compose</text>
+    <text x="305" y="50" text-anchor="middle" font-size="11" fill="#999">2. Attest (repeat)</text>
+    <text x="538" y="50" text-anchor="middle" font-size="11" fill="#999">3. Final checkpoint</text>
+    <text x="748" y="56" text-anchor="middle" font-size="11" fill="#999">4. Verify</text>
+
+    <!-- Author / Console box (x=10 y=90 w=150 h=130 → right=160 bottom=220) -->
+    <rect x="10" y="90" width="150" height="130" rx="6" fill="#eef3fb" stroke="#3a6fa8" stroke-width="1.5"></rect>
+    <rect x="10" y="90" width="150" height="28" rx="6" fill="#dbe8f5" stroke="#3a6fa8" stroke-width="1.5"></rect>
+    <rect x="10" y="114" width="150" height="4" fill="#dbe8f5"></rect>
+    <text x="85" y="109" text-anchor="middle" font-size="13" fill="#3a6fa8" font-weight="600">AUTHORCONSOLE</text>
+    <text x="85" y="136" text-anchor="middle" font-size="11" fill="#555">Records:</text>
+    <text x="85" y="152" text-anchor="middle" font-size="10" fill="#666">· keystrokes + timing</text>
+    <text x="85" y="167" text-anchor="middle" font-size="10" fill="#666">· edits / pastes / idles</text>
+    <text x="85" y="182" text-anchor="middle" font-size="10" fill="#666">· author attestations</text>
+
+    <!-- Arrow: Console → Entry 1 -->
+    <line x1="160" y1="155" x2="206" y2="155" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"></line>
+    <text x="183" y="147" text-anchor="middle" font-size="10" fill="#888">attest</text>
+
+    <!-- Chain entry 1 (x=208 y=65 w=195 h=175 → right=403 bottom=240) -->
+    <rect x="208" y="65" width="195" height="175" rx="6" fill="#fff" stroke="#bbb" stroke-width="1.5"></rect>
+    <rect x="208" y="65" width="195" height="28" rx="6" fill="#dbe8f5" stroke="#bbb" stroke-width="1.5"></rect>
+    <rect x="208" y="89" width="195" height="4" fill="#dbe8f5"></rect>
+    <text x="305" y="85" text-anchor="middle" font-size="13" fill="#2a4f7a" font-weight="600">Checkpoint #1</text>
+    <text x="305" y="113" text-anchor="middle" font-size="11" fill="#555">content_hash:</text>
+    <text x="305" y="129" text-anchor="middle" font-size="10" fill="#888" font-family="Courier New">sha256(text)</text>
+    <text x="305" y="148" text-anchor="middle" font-size="11" fill="#555">session_stats:</text>
+    <text x="305" y="164" text-anchor="middle" font-size="10" fill="#888">keystrokes, duration…</text>
+    <text x="305" y="183" text-anchor="middle" font-size="11" fill="#555">prev_hash: <tspan fill="#bbb">∅</tspan></text>
+    <text x="305" y="200" text-anchor="middle" font-size="11" fill="#555">signature:</text>
+    <text x="305" y="216" text-anchor="middle" font-size="10" fill="#c0392b" font-family="Courier New">H(c+s+prev)</text>
+
+    <!-- Arrow: entry 1 → entry 2 -->
+    <line x1="403" y1="155" x2="439" y2="155" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"></line>
+    <text x="421" y="147" text-anchor="middle" font-size="10" fill="#888">chains</text>
+
+    <!-- Chain entry 2 (x=441 y=65 w=195 h=175 → right=636 bottom=240) -->
+    <rect x="441" y="65" width="195" height="175" rx="6" fill="#fff" stroke="#bbb" stroke-width="1.5"></rect>
+    <rect x="441" y="65" width="195" height="28" rx="6" fill="#dbe8f5" stroke="#bbb" stroke-width="1.5"></rect>
+    <rect x="441" y="89" width="195" height="4" fill="#dbe8f5"></rect>
+    <text x="538" y="85" text-anchor="middle" font-size="13" fill="#2a4f7a" font-weight="600">Checkpoint #n</text>
+    <text x="538" y="113" text-anchor="middle" font-size="11" fill="#555">content_hash:</text>
+    <text x="538" y="129" text-anchor="middle" font-size="10" fill="#888" font-family="Courier New">sha256(text)</text>
+    <text x="538" y="148" text-anchor="middle" font-size="11" fill="#555">session_stats:</text>
+    <text x="538" y="164" text-anchor="middle" font-size="10" fill="#888">keystrokes, duration…</text>
+    <text x="538" y="183" text-anchor="middle" font-size="11" fill="#555">prev_hash: <tspan fill="#c0392b" font-family="Courier New">H(#n-1)</tspan></text>
+    <text x="538" y="200" text-anchor="middle" font-size="11" fill="#555">signature:</text>
+    <text x="538" y="216" text-anchor="middle" font-size="10" fill="#c0392b" font-family="Courier New">H(c+s+prev)</text>
+
+    <!-- Arrow: entry 2 → export -->
+    <line x1="636" y1="155" x2="672" y2="155" stroke="#3a6fa8" stroke-width="1.5" marker-end="url(#arr-blue)"></line>
+    <text x="654" y="147" text-anchor="middle" font-size="10" fill="#3a6fa8">export</text>
+
+    <!-- Credential JSON (x=674 y=90 w=148 h=130 → right=822 bottom=220) -->
+    <rect x="674" y="90" width="148" height="130" rx="6" fill="#f0f7ee" stroke="#4a9a5a" stroke-width="1.5"></rect>
+    <rect x="674" y="90" width="148" height="28" rx="6" fill="#d5ecd6" stroke="#4a9a5a" stroke-width="1.5"></rect>
+    <rect x="674" y="114" width="148" height="4" fill="#d5ecd6"></rect>
+    <text x="748" y="109" text-anchor="middle" font-size="13" fill="#2a6a3a" font-weight="600">Credential</text>
+    <text x="748" y="138" text-anchor="middle" font-size="11" fill="#555">JSON file</text>
+    <text x="748" y="154" text-anchor="middle" font-size="11" fill="#555">+ tool attribution</text>
+    <text x="748" y="170" text-anchor="middle" font-size="11" fill="#555">+ full chain</text>
+    <text x="748" y="184" text-anchor="middle" font-size="10" fill="#888">self-verifiable</text>
+
+    <!-- Verify arrow -->
+    <line x1="748" y1="220" x2="748" y2="258" stroke="#4a9a5a" stroke-width="1.5" marker-end="url(#arr)"></line>
+
+    <!-- Verifier box (x=674 y=260 w=148 h=50 → right=822 bottom=310) -->
+    <rect x="674" y="260" width="148" height="50" rx="6" fill="#fff" stroke="#4a9a5a" stroke-width="1.5"></rect>
+    <text x="748" y="281" text-anchor="middle" font-size="12" fill="#2a6a3a" font-weight="600">Publisher Verifier</text>
+    <text x="748" y="296" text-anchor="middle" font-size="11" fill="#555">recomputes chain</text>
+
+    <!-- VALID label (x=698 y=314 w=100 h=26 → right=798 bottom=340) -->
+    <rect x="698" y="314" width="100" height="26" rx="4" fill="#4a9a5a"></rect>
+    <text x="748" y="331" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">✓ VALID</text>
+
+    <!-- Tamper warning (x=208 y=252 w=428 h=38 → right=636 bottom=290) -->
+    <rect x="208" y="252" width="428" height="38" rx="4" fill="#fff8f0" stroke="#e67e22" stroke-width="1" stroke-dasharray="4,3"></rect>
+    <text text-anchor="middle" font-size="11" fill="#c0622a">
+      <tspan x="422" y="267">Any modification breaks chain integrity —</tspan>
+      <tspan x="422" dy="14">altering one entry invalidates all subsequent entries</tspan>
+    </text>
+  </svg>
+
+  <div class="figure-caption">
+    <strong>Figure 2.</strong> The Human Author Provenance attestation protocol. Authors compose in AuthorConsole; each attested checkpoint seals a SHA-256 hash of the current content alongside session statistics and the previous checkpoint's signature. The resulting chain cannot be reordered, truncated, or modified without breaking verification. The exported credential JSON is self-verifiable by any party — no server required.
+  </div>
+</div>
+
+<h2 spellcheck="true">The Credential as Artifact</h2>
+<div class="points">
+  <div class="point">
+    <div class="point-label">What the Credential Actually Is</div>
+    <!-- Infographic: manuscript → console → JSON file → verify, no server -->
+    <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block; margin: 12px 0px 16px; font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif; cursor: zoom-in;">
+      <!-- Manuscript -->
+      <rect x="10" y="25" width="100" height="80" rx="5" fill="#f3f3ef" stroke="#ddd" stroke-width="1.5"></rect>
+      <line x1="24" y1="44" x2="96" y2="44" stroke="#ccc" stroke-width="1.5"></line>
+      <line x1="24" y1="54" x2="96" y2="54" stroke="#ccc" stroke-width="1.5"></line>
+      <line x1="24" y1="64" x2="86" y2="64" stroke="#ccc" stroke-width="1.5"></line>
+      <line x1="24" y1="74" x2="96" y2="74" stroke="#ccc" stroke-width="1.5"></line>
+      <line x1="24" y1="84" x2="76" y2="84" stroke="#ccc" stroke-width="1.5"></line>
+      <text x="60" y="118" text-anchor="middle" font-size="10" fill="#888">Manuscript</text>
+      <!-- Arrow -->
+      <line x1="115" y1="65" x2="148" y2="65" stroke="#bbb" stroke-width="1.5" marker-end="url(#cred-arr)"></line>
+      <!-- AuthorConsole box -->
+      <rect x="152" y="30" width="120" height="70" rx="6" fill="#161618" stroke="#c8a96e" stroke-width="1.5"></rect>
+      <text x="212" y="58" text-anchor="middle" font-size="10" fill="#c8a96e" font-weight="600" letter-spacing="0.08em">AUTHOR</text>
+      <text x="212" y="72" text-anchor="middle" font-size="10" fill="#c8a96e" font-weight="600" letter-spacing="0.08em">CONSOLE</text>
+      <circle cx="212" cy="86" r="4" fill="#5aab7a"></circle>
+      <text x="220" y="90" font-size="9" fill="#9a9790">Recording</text>
+      <text x="212" y="118" text-anchor="middle" font-size="10" fill="#888">Attestation</text>
+      <!-- Arrow -->
+      <line x1="277" y1="65" x2="310" y2="65" stroke="#bbb" stroke-width="1.5" marker-end="url(#cred-arr)"></line>
+      <!-- JSON file -->
+      <rect x="314" y="25" width="100" height="80" rx="5" fill="#1e1e21" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"></rect>
+      <text x="364" y="50" text-anchor="middle" font-size="9" fill="#5a5855" font-family="'Courier New',monospace">{ chain:</text>
+      <text x="364" y="63" text-anchor="middle" font-size="9" fill="#c8a96e" font-family="'Courier New',monospace">a3f9…c12e</text>
+      <text x="364" y="76" text-anchor="middle" font-size="9" fill="#c8a96e" font-family="'Courier New',monospace">7d2a…88bf</text>
+      <text x="364" y="89" text-anchor="middle" font-size="9" fill="#5a5855" font-family="'Courier New',monospace">}</text>
+      <text x="364" y="118" text-anchor="middle" font-size="10" fill="#888">credential.json</text>
+      <!-- Arrow -->
+      <line x1="419" y1="65" x2="452" y2="65" stroke="#bbb" stroke-width="1.5" marker-end="url(#cred-arr)"></line>
+      <!-- Verify box -->
+      <rect x="456" y="30" width="100" height="70" rx="6" fill="#1a2f1a" stroke="#5aab7a" stroke-width="1.5"></rect>
+      <text x="506" y="58" text-anchor="middle" font-size="22" fill="#5aab7a">✓</text>
+      <text x="506" y="80" text-anchor="middle" font-size="9" fill="#9a9790">Any browser</text>
+      <text x="506" y="118" text-anchor="middle" font-size="10" fill="#888">Verification</text>
+      <!-- NO SERVER label -->
+      <rect x="570" y="48" width="100" height="34" rx="4" fill="#f5f0eb" stroke="#e0d0b0" stroke-width="1"></rect>
+      <text x="620" y="63" text-anchor="middle" font-size="9" fill="#c0652a" font-weight="600">NO SERVER</text>
+      <text x="620" y="75" text-anchor="middle" font-size="9" fill="#c0652a">REQUIRED</text>
+      <defs>
+        <marker id="cred-arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#bbb"></path>
+        </marker>
+      </defs>
+    </svg>
+    <p class="enlarge-hint" spellcheck="true">↔ Click to enlarge</p>
+    <p spellcheck="true">The exported credential is a self-contained JSON file. It carries the full attestation chain, all session metadata, and enough information for any party to verify it independently — in a browser, with no account, no API call, and no trust placed in AuthorConsole or any server. This is a deliberate design choice: the credential is not a receipt issued by a central authority. It is the proof itself. It can be emailed, printed as a QR code on a copyright page, deposited in a university library system, or submitted to a publisher alongside a manuscript. No ongoing infrastructure is required for it to remain valid. The math either checks out or it does not, and checking requires nothing but arithmetic.</p>
+  </div>
+  <div class="point">
+    <div class="point-label">Who Owns It</div>
+    <!-- Infographic: V1 author owns all vs V2 content/infrastructure split -->
+    <svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block; margin: 12px 0px 16px; font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif; cursor: zoom-in;">
+      <defs>
+        <marker id="own-arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#5aab7a"></path>
+        </marker>
+        <marker id="own-arr-r" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#e05a5a"></path>
+        </marker>
+      </defs>
+      <!-- V1 column -->
+      <text x="170" y="18" text-anchor="middle" font-size="10" fill="#5aab7a" font-weight="700" letter-spacing="0.1em">V1 — CURRENT</text>
+      <rect x="60" y="28" width="220" height="96" rx="6" fill="#1a2f1a" stroke="#5aab7a" stroke-width="1.5"></rect>
+      <!-- Author node -->
+      <circle cx="100" cy="76" r="22" fill="#1e1e21" stroke="#5aab7a" stroke-width="1.5"></circle>
+      <text x="100" y="72" text-anchor="middle" font-size="9" fill="#e8e6e0">Author</text>
+      <text x="100" y="84" text-anchor="middle" font-size="18" fill="#5aab7a">✓</text>
+      <!-- File node -->
+      <rect x="150" y="58" width="64" height="36" rx="4" fill="#1e1e21" stroke="#5aab7a" stroke-width="1.5"></rect>
+      <text x="182" y="74" text-anchor="middle" font-size="9" fill="#9a9790" font-family="'Courier New',monospace">.json</text>
+      <text x="182" y="86" text-anchor="middle" font-size="8" fill="#5aab7a">owns</text>
+      <line x1="123" y1="76" x2="148" y2="76" stroke="#5aab7a" stroke-width="1.5" marker-end="url(#own-arr)"></line>
+      <text x="170" y="118" text-anchor="middle" font-size="9" fill="#5aab7a">Full ownership. No third party.</text>
+      <!-- Divider -->
+      <line x1="340" y1="20" x2="340" y2="130" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"></line>
+      <!-- V2 column -->
+      <text x="510" y="18" text-anchor="middle" font-size="10" fill="#c8a96e" font-weight="700" letter-spacing="0.1em">V2 — GIT-BACKED</text>
+      <rect x="360" y="28" width="280" height="96" rx="6" fill="#2a2010" stroke="#c8a96e" stroke-width="1.5"></rect>
+      <!-- Author node -->
+      <circle cx="400" cy="76" r="22" fill="#1e1e21" stroke="#5aab7a" stroke-width="1.5"></circle>
+      <text x="400" y="72" text-anchor="middle" font-size="9" fill="#e8e6e0">Author</text>
+      <text x="400" y="84" text-anchor="middle" font-size="9" fill="#5aab7a">content ✓</text>
+      <!-- GitHub node -->
+      <rect x="445" y="44" width="72" height="28" rx="4" fill="#1e1e21" stroke="#c8a96e" stroke-width="1.5"></rect>
+      <text x="481" y="62" text-anchor="middle" font-size="9" fill="#c8a96e">GitHub</text>
+      <!-- Infra note -->
+      <rect x="530" y="58" width="96" height="36" rx="4" fill="#1e1e21" stroke="#e05a5a" stroke-width="1.2"></rect>
+      <text x="578" y="73" text-anchor="middle" font-size="9" fill="#e05a5a">infra</text>
+      <text x="578" y="85" text-anchor="middle" font-size="8" fill="#e05a5a">dependency</text>
+      <line x1="423" y1="76" x2="443" y2="62" stroke="#5aab7a" stroke-width="1.2" marker-end="url(#own-arr)"></line>
+      <line x1="519" y1="58" x2="528" y2="70" stroke="#e05a5a" stroke-width="1.2" marker-end="url(#own-arr-r)"></line>
+      <text x="510" y="118" text-anchor="middle" font-size="9" fill="#9a9790">Content yours · Platform theirs</text>
+    </svg>
+    <p class="enlarge-hint" spellcheck="true">↔ Click to enlarge</p>
+    <p spellcheck="true">In the current implementation, the author owns the credential entirely — it is a file, and files belong to whoever holds them. No third party has a copy, a key, or a claim. Moving to a git-backed registry in V2 introduces a dependency: the content remains the author's, but the infrastructure belongs to GitHub or whatever platform hosts the repository. This is the same position authors are already in with Google Docs, Dropbox, or any cloud service — and it carries the same risks. The answer is not to avoid infrastructure but to design against single points of failure: open standards that allow migration, institutional mirrors, and an organisational form (non-profit, open-source) that reduces the incentive to lock authors in.</p>
+  </div>
+  <div class="point">
+    <div class="point-label">Durability: The Cloud Is Not a Preservation Strategy</div>
+    <!-- Infographic: single cloud (fragile) vs distributed copies (durable) -->
+    <svg viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block; margin: 12px 0px 16px; font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif; cursor: zoom-in;">
+      <defs>
+        <marker id="dur-arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#5aab7a"></path>
+        </marker>
+      </defs>
+      <!-- LEFT: single cloud — fragile -->
+      <text x="120" y="16" text-anchor="middle" font-size="10" fill="#e05a5a" font-weight="700" letter-spacing="0.08em">SINGLE CUSTODIAN</text>
+      <!-- cloud shape (simplified rect with label) -->
+      <rect x="60" y="28" width="120" height="52" rx="26" fill="#2a1a1a" stroke="#e05a5a" stroke-width="1.5"></rect>
+      <text x="120" y="50" text-anchor="middle" font-size="11" fill="#e05a5a">☁</text>
+      <text x="120" y="65" text-anchor="middle" font-size="9" fill="#e05a5a">One cloud service</text>
+      <!-- X mark -->
+      <line x1="86" y1="96" x2="154" y2="140" stroke="#e05a5a" stroke-width="2"></line>
+      <line x1="154" y1="96" x2="86" y2="140" stroke="#e05a5a" stroke-width="2"></line>
+      <text x="120" y="155" text-anchor="middle" font-size="9" fill="#e05a5a">Single point of failure</text>
+      <!-- divider -->
+      <line x1="240" y1="10" x2="240" y2="155" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"></line>
+      <!-- RIGHT: distributed — durable -->
+      <text x="460" y="16" text-anchor="middle" font-size="10" fill="#5aab7a" font-weight="700" letter-spacing="0.08em">DISTRIBUTED COPIES</text>
+      <!-- center credential -->
+      <rect x="418" y="60" width="84" height="40" rx="5" fill="#1e1e21" stroke="#c8a96e" stroke-width="1.5"></rect>
+      <text x="460" y="77" text-anchor="middle" font-size="9" fill="#c8a96e" font-family="'Courier New',monospace">credential</text>
+      <text x="460" y="90" text-anchor="middle" font-size="9" fill="#c8a96e" font-family="'Courier New',monospace">.json</text>
+      <!-- spokes: Author's Drive, Publisher, arXiv, Internet Archive, Uni Library -->
+      <!-- Author's drive -->
+      <rect x="270" y="24" width="80" height="30" rx="4" fill="#1a2f1a" stroke="#5aab7a" stroke-width="1"></rect>
+      <text x="310" y="37" text-anchor="middle" font-size="8.5" fill="#9a9790">Author's</text>
+      <text x="310" y="48" text-anchor="middle" font-size="8.5" fill="#9a9790">Drive</text>
+      <line x1="350" y1="40" x2="416" y2="72" stroke="#5aab7a" stroke-width="1" marker-end="url(#dur-arr)"></line>
+      <!-- Publisher -->
+      <rect x="270" y="115" width="80" height="30" rx="4" fill="#1a2f1a" stroke="#5aab7a" stroke-width="1"></rect>
+      <text x="310" y="128" text-anchor="middle" font-size="8.5" fill="#9a9790">Publisher</text>
+      <text x="310" y="139" text-anchor="middle" font-size="8.5" fill="#9a9790">System</text>
+      <line x1="350" y1="128" x2="416" y2="96" stroke="#5aab7a" stroke-width="1" marker-end="url(#dur-arr)"></line>
+      <!-- arXiv -->
+      <rect x="540" y="24" width="80" height="30" rx="4" fill="#1a2f1a" stroke="#5aab7a" stroke-width="1"></rect>
+      <text x="580" y="37" text-anchor="middle" font-size="8.5" fill="#9a9790">arXiv /</text>
+      <text x="580" y="48" text-anchor="middle" font-size="8.5" fill="#9a9790">Preprint</text>
+      <line x1="540" y1="40" x2="504" y2="72" stroke="#5aab7a" stroke-width="1" marker-end="url(#dur-arr)"></line>
+      <!-- Internet Archive -->
+      <rect x="540" y="115" width="80" height="30" rx="4" fill="#1a2f1a" stroke="#5aab7a" stroke-width="1"></rect>
+      <text x="580" y="128" text-anchor="middle" font-size="8.5" fill="#9a9790">Internet</text>
+      <text x="580" y="139" text-anchor="middle" font-size="8.5" fill="#9a9790">Archive</text>
+      <line x1="540" y1="128" x2="504" y2="96" stroke="#5aab7a" stroke-width="1" marker-end="url(#dur-arr)"></line>
+      <text x="460" y="155" text-anchor="middle" font-size="9" fill="#5aab7a">No single point of failure</text>
+    </svg>
+    <p class="enlarge-hint" spellcheck="true">↔ Click to enlarge</p>
+    <p spellcheck="true">"The cloud" is someone else's computer. Google Reader, Google+, and hundreds of other services that once seemed permanent are gone. The credential's durability depends not on any single platform's continued existence but on how widely it is distributed — the same principle that makes published books durable. A book survives because thousands of copies exist in thousands of places, not because one library is very well funded. A credential that exists on the author's hard drive, in the publisher's submission system, on arXiv, and in an institutional archive is far more durable than one stored in a single cloud repository. The credential's infinite copyability at zero cost is a preservation advantage if it is used: the right strategy is deliberate wide replication, not trust in any single custodian.</p>
+  </div>
+  <div class="point">
+    <div class="point-label">Blockchain Anchoring</div>
+    <!-- Infographic: credential hash → Bitcoin block → immutable chain -->
+    <svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block; margin: 12px 0px 16px; font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif; cursor: zoom-in;">
+      <defs>
+        <marker id="bc-arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#c8a96e"></path>
+        </marker>
+      </defs>
+      <!-- Credential -->
+      <rect x="10" y="38" width="100" height="64" rx="5" fill="#1e1e21" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"></rect>
+      <text x="60" y="62" text-anchor="middle" font-size="9" fill="#9a9790" font-family="'Courier New',monospace">credential</text>
+      <text x="60" y="76" text-anchor="middle" font-size="9" fill="#c8a96e" font-family="'Courier New',monospace">.json</text>
+      <text x="60" y="92" text-anchor="middle" font-size="8" fill="#5a5855">f1c8…04d3</text>
+      <text x="60" y="118" text-anchor="middle" font-size="9.5" fill="#888">Your file</text>
+      <!-- SHA-256 step -->
+      <line x1="114" y1="70" x2="148" y2="70" stroke="#c8a96e" stroke-width="1.5" marker-end="url(#bc-arr)"></line>
+      <text x="131" y="62" text-anchor="middle" font-size="8" fill="#9a9790">hash</text>
+      <!-- Bitcoin block -->
+      <rect x="152" y="28" width="130" height="84" rx="6" fill="#1a1500" stroke="#c8a96e" stroke-width="2"></rect>
+      <rect x="152" y="28" width="130" height="22" rx="6" fill="#2a2000"></rect>
+      <rect x="152" y="42" width="130" height="8" fill="#2a2000"></rect>
+      <text x="217" y="44" text-anchor="middle" font-size="9.5" fill="#c8a96e" font-weight="700">Bitcoin Block #893,241</text>
+      <text x="217" y="66" text-anchor="middle" font-size="8.5" fill="#9a9790">timestamp: 2026-04-02</text>
+      <text x="217" y="80" text-anchor="middle" font-size="8.5" fill="#9a9790">data includes:</text>
+      <text x="217" y="95" text-anchor="middle" font-size="8" fill="#c8a96e" font-family="'Courier New',monospace">f1c8…04d3 ✦</text>
+      <text x="217" y="118" text-anchor="middle" font-size="9.5" fill="#888">Anchored forever</text>
+      <!-- chain links -->
+      <line x1="286" y1="70" x2="310" y2="70" stroke="#c8a96e" stroke-width="1.5" marker-end="url(#bc-arr)"></line>
+      <rect x="314" y="44" width="72" height="52" rx="5" fill="#1a1500" stroke="#c8a96e" stroke-width="1.5"></rect>
+      <text x="350" y="68" text-anchor="middle" font-size="9" fill="#c8a96e">#893,242</text>
+      <text x="350" y="82" text-anchor="middle" font-size="8" fill="#5a5855">chains →</text>
+      <line x1="390" y1="70" x2="408" y2="70" stroke="#c8a96e" stroke-width="1.5" marker-end="url(#bc-arr)"></line>
+      <rect x="412" y="44" width="72" height="52" rx="5" fill="#1a1500" stroke="#c8a96e" stroke-width="1.5"></rect>
+      <text x="448" y="68" text-anchor="middle" font-size="9" fill="#c8a96e">#893,243</text>
+      <text x="448" y="82" text-anchor="middle" font-size="8" fill="#5a5855">chains →</text>
+      <line x1="488" y1="70" x2="506" y2="70" stroke="#c8a96e" stroke-width="1" stroke-dasharray="3,2"></line>
+      <text x="530" y="74" text-anchor="middle" font-size="14" fill="#c8a96e">···</text>
+      <!-- no authority label -->
+      <rect x="570" y="44" width="100" height="52" rx="5" fill="#101010" stroke="rgba(255,255,255,0.08)" stroke-width="1"></rect>
+      <text x="620" y="64" text-anchor="middle" font-size="9" fill="#9a9790">No authority</text>
+      <text x="620" y="78" text-anchor="middle" font-size="9" fill="#9a9790">issued this.</text>
+      <text x="620" y="92" text-anchor="middle" font-size="9" fill="#5aab7a">Math did.</text>
+    </svg>
+    <p class="enlarge-hint" spellcheck="true">↔ Click to enlarge</p>
+    <p spellcheck="true">The V1 credential is fully self-verifying without any external service — the SHA-256 chain either checks out or it does not, entirely client-side. Blockchain anchoring is an optional enhancement for permanent, decentralised timestamping. A service such as <a href="https://opentimestamps.org" style="color:#3a6fa8;">OpenTimestamps</a> takes the hash of a credential and writes it into the Bitcoin blockchain in a single transaction costing fractions of a cent. The timestamp then exists in a distributed ledger verified by thousands of independent nodes — a record that would require destroying the entire Bitcoin network to erase. This does not solve the storage question (the credential still needs to live somewhere), but it permanently anchors the claim that a document with this exact fingerprint existed at this exact moment in time. No authority issued that timestamp. No company can revoke it. It is the closest available analogue to a notarial act performed by mathematics rather than by a person.</p>
+  </div>
+  <div class="point">
+    <div class="point-label">The Physical Anchor</div>
+    <!-- Infographic: book with QR code on copyright page, libraries, timeline -->
+    <svg viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block; margin: 12px 0px 16px; font-family: &quot;Helvetica Neue&quot;, Arial, sans-serif; cursor: zoom-in;">
+      <!-- Book -->
+      <rect x="20" y="20" width="74" height="100" rx="3" fill="#3a2a1a" stroke="#c8a96e" stroke-width="1.5"></rect>
+      <rect x="20" y="20" width="10" height="100" rx="3" fill="#2a1a0a"></rect>
+      <line x1="30" y1="20" x2="30" y2="120" stroke="#c8a96e" stroke-width="0.5"></line>
+      <!-- Book title lines -->
+      <line x1="38" y1="36" x2="86" y2="36" stroke="rgba(200,169,110,0.4)" stroke-width="1.5"></line>
+      <line x1="38" y1="44" x2="78" y2="44" stroke="rgba(200,169,110,0.4)" stroke-width="1.5"></line>
+      <!-- copyright page spread -->
+      <rect x="38" y="60" width="46" height="52" rx="2" fill="#fdf8f0" stroke="#e0d0b0" stroke-width="0.5"></rect>
+      <!-- QR code (simplified) -->
+      <rect x="46" y="66" width="20" height="20" rx="1" fill="#fff" stroke="#333" stroke-width="0.5"></rect>
+      <rect x="48" y="68" width="4" height="4" fill="#333"></rect>
+      <rect x="58" y="68" width="4" height="4" fill="#333"></rect>
+      <rect x="48" y="78" width="4" height="4" fill="#333"></rect>
+      <rect x="53" y="73" width="3" height="3" fill="#333"></rect>
+      <rect x="58" y="75" width="4" height="4" fill="#333"></rect>
+      <rect x="56" y="68" width="2" height="2" fill="#333"></rect>
+      <rect x="50" y="73" width="2" height="2" fill="#333"></rect>
+      <text x="47" y="97" font-size="5" fill="#888">© 2026 A. Kushner</text>
+      <text x="47" y="104" font-size="5" fill="#3a6fa8">Scan to verify</text>
+      <text x="57" y="112" text-anchor="middle" font-size="9.5" fill="#888">Copyright page</text>
+      <text x="57" y="145" text-anchor="middle" font-size="9.5" fill="#c8a96e">The book</text>
+      <!-- arrow -->
+      <line x1="100" y1="70" x2="128" y2="70" stroke="#bbb" stroke-width="1.5" marker-end="url(#cred-arr)"></line>
+      <!-- Library icons row -->
+      <g transform="translate(132,30)">
+        <rect width="60" height="80" rx="4" fill="#f0ece4" stroke="#c8a96e" stroke-width="1"></rect>
+        <rect x="8" y="8" width="44" height="6" rx="1" fill="#c8a96e" opacity="0.5"></rect>
+        <rect x="8" y="18" width="44" height="4" rx="1" fill="#ddd"></rect>
+        <rect x="8" y="26" width="36" height="4" rx="1" fill="#ddd"></rect>
+        <rect x="8" y="40" width="44" height="28" rx="2" fill="#e8e0d4"></rect>
+        <text x="30" y="60" text-anchor="middle" font-size="8" fill="#888">Library A</text>
+        <text x="30" y="100" text-anchor="middle" font-size="8.5" fill="#888">Library</text>
+      </g>
+      <g transform="translate(204,40)">
+        <rect width="60" height="80" rx="4" fill="#f0ece4" stroke="#c8a96e" stroke-width="1"></rect>
+        <rect x="8" y="8" width="44" height="6" rx="1" fill="#c8a96e" opacity="0.5"></rect>
+        <rect x="8" y="18" width="44" height="4" rx="1" fill="#ddd"></rect>
+        <rect x="8" y="26" width="36" height="4" rx="1" fill="#ddd"></rect>
+        <rect x="8" y="40" width="44" height="28" rx="2" fill="#e8e0d4"></rect>
+        <text x="30" y="60" text-anchor="middle" font-size="8" fill="#888">Library B</text>
+        <text x="30" y="100" text-anchor="middle" font-size="8.5" fill="#888">Library</text>
+      </g>
+      <g transform="translate(276,30)">
+        <rect width="60" height="80" rx="4" fill="#f0ece4" stroke="#c8a96e" stroke-width="1"></rect>
+        <rect x="8" y="8" width="44" height="6" rx="1" fill="#c8a96e" opacity="0.5"></rect>
+        <rect x="8" y="18" width="44" height="4" rx="1" fill="#ddd"></rect>
+        <rect x="8" y="26" width="36" height="4" rx="1" fill="#ddd"></rect>
+        <rect x="8" y="40" width="44" height="28" rx="2" fill="#e8e0d4"></rect>
+        <text x="30" y="60" text-anchor="middle" font-size="8" fill="#888">Library C</text>
+        <text x="30" y="100" text-anchor="middle" font-size="8.5" fill="#888">Library</text>
+      </g>
+      <text x="228" y="148" text-anchor="middle" font-size="9" fill="#888">Thousands of copies · Worldwide</text>
+      <!-- Timeline -->
+      <line x1="380" y1="80" x2="670" y2="80" stroke="#ddd" stroke-width="1.5"></line>
+      <text x="380" y="72" font-size="8.5" fill="#9a9790">2026</text>
+      <circle cx="400" cy="80" r="4" fill="#5aab7a"></circle>
+      <text x="400" y="100" text-anchor="middle" font-size="7.5" fill="#5aab7a">Book published</text>
+      <text x="400" y="110" text-anchor="middle" font-size="7.5" fill="#5aab7a">QR on page iv</text>
+      <circle cx="480" cy="80" r="4" fill="#e05a5a"></circle>
+      <text x="480" y="100" text-anchor="middle" font-size="7.5" fill="#e05a5a">Server</text>
+      <text x="480" y="110" text-anchor="middle" font-size="7.5" fill="#e05a5a">decommissioned</text>
+      <circle cx="570" cy="80" r="4" fill="#5aab7a"></circle>
+      <text x="570" y="100" text-anchor="middle" font-size="7.5" fill="#5aab7a">Book still in</text>
+      <text x="570" y="110" text-anchor="middle" font-size="7.5" fill="#5aab7a">10,000 libraries</text>
+      <text x="640" y="72" font-size="8.5" fill="#9a9790">2076</text>
+      <circle cx="655" cy="80" r="4" fill="#5aab7a"></circle>
+      <text x="655" y="100" text-anchor="middle" font-size="7.5" fill="#5aab7a">QR still</text>
+      <text x="655" y="110" text-anchor="middle" font-size="7.5" fill="#5aab7a">verifiable</text>
+    </svg>
+    <p class="enlarge-hint" spellcheck="true">↔ Click to enlarge</p>
+    <p spellcheck="true">The most durable form of the credential may be the most obvious: print it. A credential rendered as a QR code on the copyright page of a published book is embedded in a physical artifact that exists in library collections worldwide, is catalogued by national archive systems, and will outlast any cloud service by decades. Libraries have 500-year track records. The combination — a self-verifying digital file, an optional blockchain-anchored timestamp, and a printed QR code in the physical edition — produces something that is simultaneously a digital artifact and a physical one: a provenance record that can be verified from the book itself, long after every server involved in its creation has been decommissioned. This is the digital equivalent of the lava lamp: two worlds made mutually reinforcing.</p>
+  </div>
+</div>
+
+<h2 spellcheck="true">Future Directions</h2>
+<div class="points">
+  <div class="point" style="display:flex;flex-direction:column;">
+    <div class="point-label">V2: Git-Backed Provenance</div>
+    <p spellcheck="true">The natural architecture for collaborative attestation already exists: version control. Each AuthorConsole session could commit to a dedicated, author-locked repository — a repo the console alone can write to, with the author's cryptographic key as the only authorized committer. Checkpoints become commits; diffs between them are the edit history; branching and merging are how co-authorship composes. Track changes is just a diff. This maps exactly onto how collaborative software development already works — GitHub, Supabase, and the version-control infrastructure of the AI development ecosystem become the backbone of literary provenance. The credential is not a single exported file but an auditable commit history, publicly verifiable by any party with a git client. This framing also makes the standard extensible without lock-in: any tool that can commit to a git repo can participate.</p>
+    <svg viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 72px; height: 70px; margin: auto; opacity: 0.08; cursor: zoom-in;">
+      <path fill="#24292f" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"></path>
+    </svg>
+  </div>
+  <div class="point">
+    <div class="point-label">Deployment at Scale</div>
+    <p spellcheck="true">The current implementation is deliberately minimal — a single static file, no server, no account, nothing transmitted. This is not a limitation to overcome but a design property to preserve. The console itself costs nearly nothing to deliver globally: a static file on a CDN is effectively free at any scale, and because credential verification is fully client-side, verification costs nothing either and scales without bound. The meaningful infrastructure question is the git-backed registry introduced in V2: provisioning author-locked repositories programmatically via the GitHub or GitLab API is well-understood and inexpensive per user, and the open-standard credential format means regional mirrors and institutional self-hosting are possible without central coordination. The real work of global deployment is not infrastructure but internationalisation — support for non-Latin scripts, right-to-left text, and locale-specific formatting — and abuse prevention at the identity layer. Neither is trivial, but neither requires rearchitecting the core attestation model. A reasonable path: V1 ships as a prototype to build community; V2 adds the git backend and publisher API; a small engineering team and modest operating budget (~$200–500k/year) sustains a global service. The credential is self-verifying, so the marginal cost of an additional author approaches zero.</p>
+  </div>
+  <div class="point">
+    <div class="point-label">Why Not Google or Microsoft?</div>
+    <p spellcheck="true">The obvious question is why the major word-processing platforms would not build this themselves. The answer is structural. Both Google and Microsoft are now deeply invested in AI writing assistance — Gemini in Docs, Copilot in Word — and a credible attestation system that distinguishes human-produced text from AI-assisted text is commercially counter to that investment. Their incentive is to sell AI as a writing aid; an integrity layer that marks when AI was used works against the frictionlessness of that product. Beyond incentives, there is a logical argument for third-party attestation that applies regardless of intent: a notary is credible because they are not party to the transaction. A Google certificate of authorship produced inside Google Docs carries less evidentiary weight than one issued by an independent party with no stake in the outcome and no competing product to protect. An outside attestation layer — especially one implementing an open standard — is preferable to a platform's self-certification for the same reason auditors are not employees of the firms they audit.</p>
+  </div>
+  <div class="point">
+    <div class="point-label">Sustainability and Organisational Model</div>
+    <p spellcheck="true">The credibility argument for third-party attestation has a natural organisational corollary: a non-profit structure is not just strategically attractive but logically consistent with the system's purpose. The independence that makes attestation trustworthy is structurally protected by a mission-locked entity that cannot be acquired, cannot pivot to selling AI writing tools, and cannot face the same incentive conflicts that disqualify the major platforms. Comparables exist and have proven durable: <a href="https://creativecommons.org" style="color:#3a6fa8;">Creative Commons</a> built a global licensing infrastructure on this model; the <a href="https://archive.org" style="color:#3a6fa8;">Internet Archive</a> maintains the scholarly record of the web; <a href="https://arxiv.org" style="color:#3a6fa8;">arXiv</a> has run the open preprint standard for physics and computer science for thirty years. All three are trusted precisely because their organisational form rules out certain conflicts by design.</p>
+    <p spellcheck="true">The revenue model follows naturally from the user base. The console is free to authors — any friction at the point of adoption defeats the purpose, and the marginal cost per author is negligible. Publishers, prize committees, literary agencies, and universities are the paying customers: they have the most to gain from a credible human-authorship standard, and they have procurement budgets for tools that solve compliance and credibility problems. Licensing the verification API, certification badge infrastructure, and institutional integrations (Word add-in, Docs extension, submission-portal plugins) to these organisations funds the service without charging the people whose trust the system depends on. Foundation grants — NEH, Mellon, literary and journalism foundations — are a realistic supplement in the early years, and academic partnerships lower the cost of research and internationalisation. This is not a venture-scale business; it is infrastructure, and infrastructure is what non-profits are for.</p>
+  </div>
+</div>
+
+<hr>
+
+<div class="collab-note">This working paper was developed in collaboration with Claude (Anthropic). See companion paper: <em>The Gedanken Experiment: Provenance in Human–AI Collaborative Authorship</em>.</div>
+
+
+
+<h2 spellcheck="true">References</h2>
+<div class="appendix-section">
+  <ol style="margin-left:20px; font-size:14px; color:#444; line-height:1.8;">
+    <li id="ref1" spellcheck="true">Bartz, A. (2026, March 25). <em>Shy Girl and the A.I. Publishing Problem</em>. <em>The New York Times</em>. <a href="https://www.nytimes.com/2026/03/25/opinion/shy-girl-ai-publishing.html" style="color:#3a6fa8;">https://www.nytimes.com/2026/03/25/opinion/shy-girl-ai-publishing.html</a></li>
+  </ol>
+</div>
+
+
+<div id="svg-modal" onclick="this.classList.remove('open');this.innerHTML=''"></div>
+
+<script>
+  // Attach enlarge behaviour to all infographic SVGs
+  document.querySelectorAll('.points svg').forEach(function(svg) {
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function() {
+      var modal = document.getElementById('svg-modal');
+      var clone = svg.cloneNode(true);
+      clone.style.cursor = 'default';
+      modal.innerHTML = '';
+      modal.appendChild(clone);
+      modal.classList.add('open');
+    });
+  });
+  // Also wire the hint text clicks
+  document.querySelectorAll('.enlarge-hint').forEach(function(hint) {
+    hint.addEventListener('click', function() {
+      var svg = hint.previousElementSibling;
+      if (svg && svg.tagName === 'svg') svg.click();
+    });
+  });
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var modal = document.getElementById('svg-modal');
+      modal.classList.remove('open');
+      modal.innerHTML = '';
+    }
+  });
+</script>
+
+
+
+<div class="calendly-frame-tag" manager_id="4a0c8801-7815-44a6-a81e-85334d6fcda3" id="4a0c8801-7815-44a6-a81e-85334d6fcda3" style="height: 0px; width: 0px; visibility: hidden;"></div></body></html>

@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuthorConsole — Digital Provenance for Writers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0f;
+    --bg2: #161618;
+    --bg3: #1e1e21;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #e8e6e0;
+    --text2: #9a9790;
+    --text3: #5a5855;
+    --accent: #c8a96e;
+    --accent2: #8b6f3a;
+    --green: #5aab7a;
+    --green-dim: #2a4a38;
+    --red: #c05a5a;
+    --red-dim: #4a2a2a;
+    --amber: #d4883a;
+    --amber-dim: #4a3020;
+    --blue: #5a8ab0;
+    --blue-dim: #1a2a3a;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Lato', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOP BAR ── */
+  #topbar {
+    height: 44px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  #logo {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  #logo span {
+    color: var(--text3);
+    font-style: italic;
+    font-size: 13px;
+    margin-left: 8px;
+  }
+
+  #project-name {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    padding: 2px 6px;
+    width: 180px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #project-name:focus { border-bottom-color: var(--accent); }
+
+  .topbar-sep { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+
+  #status-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text2);
+    background: var(--bg3);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  #status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .topbar-spacer { flex: 1; }
+
+  #word-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  #attest-btn {
+    background: var(--accent2);
+    color: var(--accent);
+    border: 1px solid var(--accent2);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  #attest-btn:hover { background: var(--accent); color: var(--bg); }
+  #attest-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── MAIN LAYOUT ── */
+  #main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── EDITOR ── */
+  #editor-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #editor {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.85;
+    padding: 48px 72px 48px 72px;
+    overflow-y: auto;
+    caret-color: var(--accent);
+  }
+
+  #editor::placeholder {
+    color: var(--text3);
+    font-style: italic;
+  }
+
+  #editor::-webkit-scrollbar { width: 4px; }
+  #editor::-webkit-scrollbar-track { background: transparent; }
+  #editor::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  #paste-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(192, 90, 90, 0.08);
+    border: 2px solid var(--red);
+    border-radius: 0;
+    pointer-events: none;
+    z-index: 10;
+    animation: flashred 0.4s ease-out;
+  }
+
+  @keyframes flashred {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* ── SIDEBAR TOGGLE ── */
+  #sidebar-toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text3);
+    font-size: 10px;
+    z-index: 20;
+    transition: color 0.15s;
+  }
+  #sidebar-toggle:hover { color: var(--text); }
+  #editor-wrap { position: relative; }
+
+  /* ── RIGHT PANEL ── */
+  #sidebar {
+    width: 280px;
+    background: var(--bg2);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: width 0.2s ease;
+  }
+  #sidebar.collapsed {
+    width: 0;
+    border-left: none;
+    overflow: hidden;
+  }
+
+  .panel-section {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  .panel-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 10px;
+  }
+
+  /* ── SESSION MONITOR ── */
+  .monitor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .monitor-cell {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .monitor-cell-label {
+    font-size: 9px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .monitor-cell-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .monitor-cell-val.green { color: var(--green); }
+  .monitor-cell-val.red { color: var(--red); }
+  .monitor-cell-val.amber { color: var(--amber); }
+
+  /* ── FLAGS ── */
+  #flags-list {
+    max-height: 120px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  #flags-list::-webkit-scrollbar { width: 3px; }
+  #flags-list::-webkit-scrollbar-thumb { background: var(--border2); }
+
+  .flag-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .flag-icon {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+  }
+
+  .flag-icon.warn { background: var(--amber-dim); color: var(--amber); }
+  .flag-icon.bad  { background: var(--red-dim);   color: var(--red); }
+  .flag-icon.ok   { background: var(--green-dim); color: var(--green); }
+
+  .flag-text { color: var(--text2); }
+  .flag-time { color: var(--text3); font-family: var(--font-mono); font-size: 9px; white-space: nowrap; }
+
+  .no-flags { font-size: 11px; color: var(--text3); font-style: italic; }
+
+  /* ── LEDGER ── */
+  #ledger-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #ledger-list::-webkit-scrollbar { width: 3px; }
+  #ledger-list::-webkit-scrollbar-thumb { background: var(--border2); }
+
+  .ledger-entry {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ledger-entry::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--green);
+  }
+
+  .ledger-entry.flagged::before { background: var(--amber); }
+
+  .ledger-seq {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .ledger-hash {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    word-break: break-all;
+    margin-bottom: 5px;
+  }
+
+  .ledger-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  .ledger-words { color: var(--text2); }
+
+  .ledger-badge {
+    font-size: 9px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ledger-badge.clean { background: var(--green-dim); color: var(--green); }
+  .ledger-badge.flagged { background: var(--amber-dim); color: var(--amber); }
+
+  .ledger-empty {
+    font-size: 11px;
+    color: var(--text3);
+    font-style: italic;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  /* ── LEDGER PANEL LABEL ── */
+  .ledger-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: transform 0.25s ease;
+    z-index: 100;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #toast.ok   { border-color: var(--green); color: var(--green); }
+  #toast.warn { border-color: var(--amber); color: var(--amber); }
+  #toast.err  { border-color: var(--red);   color: var(--red); }
+
+  /* ── ATTEST MODAL ── */
+  #modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  #modal-backdrop.open { display: flex; }
+
+  #modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 28px 32px;
+    width: 460px;
+    max-width: 90vw;
+  }
+
+  #modal h2 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  #modal p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .modal-hash-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+
+  .modal-hash-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .modal-hash-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    word-break: break-all;
+    line-height: 1.6;
+  }
+
+  .modal-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .modal-meta-item label {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .modal-meta-item span {
+    font-size: 13px;
+    color: var(--text);
+    font-family: var(--font-mono);
+  }
+
+  .modal-flags {
+    background: var(--amber-dim);
+    border: 1px solid var(--amber);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--amber);
+    margin-bottom: 18px;
+    display: none;
+  }
+
+  .modal-flags.visible { display: block; }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .modal-cancel {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .modal-cancel:hover { background: var(--bg3); }
+
+  .modal-confirm {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--bg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .modal-confirm:hover { background: #e0be7e; }
+
+  /* ── KEYLOG TIMELINE ── */
+  #keylog {
+    display: flex;
+    gap: 2px;
+    height: 18px;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .keybar {
+    flex-shrink: 0;
+    width: 3px;
+    background: var(--blue);
+    border-radius: 1px 1px 0 0;
+    opacity: 0.6;
+    transition: height 0.1s;
+  }
+
+  /* scrollbar styling for editor */
+  textarea { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div id="logo">AuthorConsole <span>digital provenance for writers</span></div>
+  <div class="topbar-sep"></div>
+  <input id="project-name" type="text" value="Untitled Project" spellcheck="false">
+  <div class="topbar-sep"></div>
+  <div id="status-pill">
+    <div id="status-dot"></div>
+    <span id="status-text">session active</span>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div id="word-count">0 words · 0 chars</div>
+  <div class="topbar-sep"></div>
+  <button id="attest-btn" disabled>Attest Checkpoint</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- EDITOR -->
+  <div id="editor-wrap">
+    <div id="paste-overlay"></div>
+    <textarea id="editor" placeholder="Begin writing here. Your session is recorded quietly in the background."></textarea>
+    <button id="sidebar-toggle" title="Toggle panel">&#x276F;</button>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div id="sidebar">
+
+    <!-- SESSION MONITOR -->
+    <div class="panel-section">
+      <div class="panel-label">Session monitor</div>
+      <div class="monitor-grid">
+        <div class="monitor-cell">
+          <div class="monitor-cell-label">Keystrokes</div>
+          <div class="monitor-cell-val" id="m-keys">0</div>
+        </div>
+        <div class="monitor-cell">
+          <div class="monitor-cell-label">Typed chars</div>
+          <div class="monitor-cell-val green" id="m-typed">0</div>
+        </div>
+        <div class="monitor-cell">
+          <div class="monitor-cell-label">Paste events</div>
+          <div class="monitor-cell-val" id="m-paste">0</div>
+        </div>
+        <div class="monitor-cell">
+          <div class="monitor-cell-label">Paste chars</div>
+          <div class="monitor-cell-val" id="m-paste-chars">0</div>
+        </div>
+        <div class="monitor-cell">
+          <div class="monitor-cell-label">Session time</div>
+          <div class="monitor-cell-val" id="m-time">0:00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLAGS -->
+    <div class="panel-section">
+      <div class="panel-label">Event log</div>
+      <div id="flags-list">
+        <div class="no-flags" id="no-flags-msg">No events yet.</div>
+      </div>
+    </div>
+
+    <!-- LEDGER HEADER -->
+    <div class="ledger-panel-header">
+      <div class="panel-label" style="margin:0">Attestation ledger</div>
+      <span id="ledger-count" style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">0 entries</span>
+    </div>
+
+    <!-- LEDGER ENTRIES -->
+    <div id="ledger-list">
+      <div class="ledger-empty" id="ledger-empty-msg">No attestations yet.<br>Write something and click<br>"Attest Checkpoint" to begin.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ATTEST MODAL -->
+<div id="modal-backdrop">
+  <div id="modal">
+    <h2>Attest checkpoint</h2>
+    <p>Review the hash and metadata below. Once confirmed, this entry is appended to your immutable provenance ledger and cannot be altered.</p>
+    <div class="modal-hash-box">
+      <div class="modal-hash-label">SHA-256 content hash</div>
+      <div class="modal-hash-val" id="modal-hash">—</div>
+    </div>
+    <div class="modal-hash-box" style="margin-bottom:18px">
+      <div class="modal-hash-label">Session signature</div>
+      <div class="modal-hash-val" id="modal-sig">—</div>
+    </div>
+    <div class="modal-meta">
+      <div class="modal-meta-item">
+        <label>Timestamp</label>
+        <span id="modal-ts">—</span>
+      </div>
+      <div class="modal-meta-item">
+        <label>Word count</label>
+        <span id="modal-wc">—</span>
+      </div>
+      <div class="modal-meta-item">
+        <label>Typed chars</label>
+        <span id="modal-tc">—</span>
+      </div>
+      <div class="modal-meta-item">
+        <label>Paste events</label>
+        <span id="modal-pe">—</span>
+      </div>
+    </div>
+    <div class="modal-flags" id="modal-flags-box">
+      <strong>⚠ Flagged events in this session:</strong>
+      <div id="modal-flags-detail"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" id="modal-cancel-btn">Cancel</button>
+      <button class="modal-confirm" id="modal-confirm-btn">Confirm & seal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const editor       = document.getElementById('editor');
+const attestBtn    = document.getElementById('attest-btn');
+const sidebar      = document.getElementById('sidebar');
+const sidebarToggle = document.getElementById('sidebar-toggle');
+
+sidebarToggle.addEventListener('click', () => {
+  const collapsed = sidebar.classList.toggle('collapsed');
+  sidebarToggle.innerHTML = collapsed ? '&#x276E;' : '&#x276F;';
+});
+const toast        = document.getElementById('toast');
+const modalBackdrop = document.getElementById('modal-backdrop');
+const keylogEl     = document.getElementById('keylog');
+
+// ── LEDGER DATA STORE ──
+// Source of truth for all attested entries. DOM is rendered from this.
+const ledger = {
+  projectName: 'Untitled Project',
+  entries: []   // { seq, contentHash, sigHash, ts, wc, typedChars, pasteEvents, flags, content }
+};
+
+// ── INDEXEDDB ──
+const DB_NAME = 'authorconsole';
+const DB_VERSION = 1;
+const STORE = 'ledger';
+let db = null;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains(STORE)) {
+        d.createObjectStore(STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror   = e => reject(e.target.error);
+  });
+}
+
+function dbPut(record) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(record);
+    tx.oncomplete = resolve;
+    tx.onerror = e => reject(e.target.error);
+  });
+}
+
+function dbGetAll() {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readonly');
+    const req = tx.objectStore(STORE).getAll();
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror   = e => reject(e.target.error);
+  });
+}
+
+// ── SESSION STATE ──
+const session = {
+  keys: 0,
+  typed: 0,
+  pasteEvents: 0,
+  pasteChars: 0,
+  startTime: Date.now(),
+  lastKeyTime: Date.now(),
+  flags: [],
+  prevLength: 0,
+  prevContent: '',
+  checkpointSeq: 0,
+  prevHash: null
+};
+
+
+// ── UTILITIES ──
+function wordCount(s) {
+  return s.trim() ? s.trim().split(/\s+/).length : 0;
+}
+
+function ts() {
+  return new Date().toLocaleTimeString('en-GB', {hour12: false});
+}
+
+function formatElapsed(ms) {
+  const s = Math.floor(ms / 1000);
+  const m = Math.floor(s / 60);
+  return `${m}:${String(s % 60).padStart(2,'0')}`;
+}
+
+async function sha256(str) {
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+function showToast(msg, type='ok', dur=2800) {
+  toast.textContent = msg;
+  toast.className = `show ${type}`;
+  setTimeout(() => { toast.className = ''; }, dur);
+}
+
+// ── UI UPDATES ──
+function updateMonitor() {
+  document.getElementById('m-keys').textContent = session.keys.toLocaleString();
+  document.getElementById('m-typed').textContent = session.typed.toLocaleString();
+
+  const pasteEl = document.getElementById('m-paste');
+  pasteEl.textContent = session.pasteEvents;
+  pasteEl.className = 'monitor-cell-val' + (session.pasteEvents > 0 ? ' amber' : ' green');
+
+  const pCharsEl = document.getElementById('m-paste-chars');
+  pCharsEl.textContent = session.pasteChars.toLocaleString();
+  pCharsEl.className = 'monitor-cell-val' + (session.pasteChars > 0 ? ' amber' : '');
+
+  document.getElementById('m-time').textContent = formatElapsed(Date.now() - session.startTime);
+
+  const wc = wordCount(editor.value);
+  const cc = editor.value.length;
+  document.getElementById('word-count').textContent = `${wc.toLocaleString()} words · ${cc.toLocaleString()} chars`;
+
+  attestBtn.disabled = editor.value.trim().length === 0;
+}
+
+function addFlag(type, msg) {
+  const el = document.getElementById('flags-list');
+  const noMsg = document.getElementById('no-flags-msg');
+  if (noMsg) noMsg.remove();
+
+  const item = document.createElement('div');
+  item.className = 'flag-item';
+  item.innerHTML = `
+    <div class="flag-icon ${type}">${type === 'ok' ? '✓' : type === 'bad' ? '!' : '~'}</div>
+    <div>
+      <div class="flag-text">${msg}</div>
+      <div class="flag-time">${ts()}</div>
+    </div>
+  `;
+  el.insertBefore(item, el.firstChild);
+  session.flags.push({ type, msg, time: ts() });
+
+  // keep last 20
+  while (el.children.length > 20) el.removeChild(el.lastChild);
+}
+
+// ── KEYSTROKE HANDLING ──
+editor.addEventListener('keydown', (e) => {
+  session.keys++;
+  session.lastKeyTime = Date.now();
+  updateMonitor();
+});
+
+editor.addEventListener('input', (e) => {
+  const newLen = editor.value.length;
+  const delta = newLen - session.prevLength;
+
+  // detect pasted content: large delta not from keydown
+  if (delta > 10 && e.inputType === 'insertFromPaste') {
+    // handled by paste event
+  } else if (delta > 0) {
+    session.typed += delta;
+  }
+  session.prevLength = newLen;
+  updateMonitor();
+});
+
+editor.addEventListener('paste', (e) => {
+  const text = (e.clipboardData || window.clipboardData).getData('text');
+  const len = text.length;
+
+  session.pasteEvents++;
+  session.pasteChars += len;
+
+  // flash overlay
+  const ov = document.getElementById('paste-overlay');
+  ov.style.display = 'block';
+  setTimeout(() => { ov.style.display = 'none'; }, 500);
+
+  if (len > 200) {
+    addFlag('bad', `Large paste: ${len} chars inserted`);
+  } else if (len > 20) {
+    addFlag('warn', `Paste detected: ${len} chars`);
+  } else {
+    addFlag('warn', `Paste: "${text.substring(0,30)}${text.length>30?'…':''}"`);
+  }
+  updateMonitor();
+});
+
+// ── CLOCK ──
+setInterval(updateMonitor, 5000);
+
+// ── ATTESTATION ──
+attestBtn.addEventListener('click', async () => {
+  if (!editor.value.trim()) return;
+
+  const content = editor.value;
+  const wc = wordCount(content);
+  const now = new Date();
+  const tsStr = now.toISOString();
+
+  const contentHash = await sha256(content);
+
+  // session signature: hash of (content + session stats + prev hash)
+  const sigSource = JSON.stringify({
+    contentHash,
+    typed: session.typed,
+    pasteEvents: session.pasteEvents,
+    pasteChars: session.pasteChars,
+    keys: session.keys,
+    seq: session.checkpointSeq + 1,
+    prevHash: session.prevHash,
+    ts: tsStr
+  });
+  const sigHash = await sha256(sigSource);
+
+  // populate modal
+  document.getElementById('modal-hash').textContent = contentHash;
+  document.getElementById('modal-sig').textContent = sigHash;
+  document.getElementById('modal-ts').textContent = now.toLocaleString('en-GB');
+  document.getElementById('modal-wc').textContent = wc.toLocaleString();
+  document.getElementById('modal-tc').textContent = session.typed.toLocaleString();
+  document.getElementById('modal-pe').textContent = session.pasteEvents;
+
+  const flagsBox = document.getElementById('modal-flags-box');
+  const flagsDetail = document.getElementById('modal-flags-detail');
+  const badFlags = session.flags.filter(f => f.type !== 'ok');
+
+  if (badFlags.length > 0) {
+    flagsBox.classList.add('visible');
+    flagsDetail.innerHTML = badFlags.slice(-5).map(f =>
+      `<div style="margin-top:4px;font-size:11px">[${f.time}] ${f.msg}</div>`
+    ).join('');
+  } else {
+    flagsBox.classList.remove('visible');
+  }
+
+  modalBackdrop.classList.add('open');
+
+  // store pending attestation data
+  modalBackdrop._pending = { contentHash, sigHash, tsStr, wc, badFlags, content };
+});
+
+document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+  modalBackdrop.classList.remove('open');
+});
+
+document.getElementById('modal-confirm-btn').addEventListener('click', async () => {
+  const { contentHash, sigHash, tsStr, wc, badFlags, content } = modalBackdrop._pending;
+
+  session.checkpointSeq++;
+  session.prevHash = sigHash;
+
+  const entry = {
+    id: `${ledger.projectName}::${session.checkpointSeq}`,
+    seq: session.checkpointSeq,
+    projectName: ledger.projectName,
+    contentHash,
+    sigHash,
+    ts: tsStr,
+    wc,
+    typedChars: session.typed,
+    keys: session.keys,
+    pasteEvents: session.pasteEvents,
+    pasteChars: session.pasteChars,
+    flags: badFlags,
+    content
+  };
+
+  ledger.entries.push(entry);
+  renderLedgerEntry(entry, true);
+  updateLedgerCount();
+
+  // persist
+  if (db) {
+    dbPut(entry).catch(err => {
+      console.warn('Failed to persist entry:', err);
+      showToast('Warning: checkpoint sealed but not saved to disk', 'warn', 4000);
+    });
+  }
+
+  modalBackdrop.classList.remove('open');
+  showToast(`✓ Checkpoint #${session.checkpointSeq} sealed`, 'ok');
+  addFlag('ok', `Checkpoint #${session.checkpointSeq} attested`);
+
+  // reset session counters for next segment
+  session.keys = 0;
+  session.typed = 0;
+  session.pasteEvents = 0;
+  session.pasteChars = 0;
+  session.flags = [];
+  session.startTime = Date.now();
+  updateMonitor();
+});
+
+// ── EXPORT LEDGER ──
+// Keyboard shortcut: Ctrl+Shift+E to export JSON ledger
+document.addEventListener('keydown', async (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'E') {
+    e.preventDefault();
+    if (ledger.entries.length === 0) {
+      showToast('Nothing to export — no checkpoints sealed yet', 'warn');
+      return;
+    }
+    const exportData = {
+      format: 'human-author-certification/v1',
+      project: ledger.projectName,
+      exported: new Date().toISOString(),
+      tool: 'AuthorConsole by Human Author Certification',
+      patreonUrl: 'https://patreon.com/HumanAuthorCertification',
+      entryCount: ledger.entries.length,
+      entries: ledger.entries.map(e => ({
+        seq: e.seq,
+        ts: e.ts,
+        contentHash: e.contentHash,
+        sigHash: e.sigHash,
+        wc: e.wc,
+        typedChars: e.typedChars,
+        keys: e.keys,
+        pasteEvents: e.pasteEvents,
+        pasteChars: e.pasteChars,
+        flags: e.flags,
+        content: e.content
+      }))
+    };
+    const json = JSON.stringify(exportData, null, 2);
+    const blob = new Blob([json], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hac-ledger-${ledger.projectName.replace(/\s+/g,'-').toLowerCase()}-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Ledger exported — ${ledger.entries.length} entries`, 'ok');
+  }
+});
+
+// ── LEDGER RENDERING ──
+function renderLedgerEntry(entry, prepend = true) {
+  const ledgerList = document.getElementById('ledger-list');
+  const emptyMsg = document.getElementById('ledger-empty-msg');
+  if (emptyMsg) emptyMsg.remove();
+
+  const isFlagged = entry.flags && entry.flags.length > 0;
+  const el = document.createElement('div');
+  el.className = `ledger-entry${isFlagged ? ' flagged' : ''}`;
+  el.dataset.seq = entry.seq;
+  el.innerHTML = `
+    <div class="ledger-seq">ENTRY #${String(entry.seq).padStart(3,'0')} · ${new Date(entry.ts).toLocaleString('en-GB')}</div>
+    <div class="ledger-hash">${entry.contentHash}</div>
+    <div class="ledger-meta">
+      <span class="ledger-words">${entry.wc.toLocaleString()} words</span>
+      <span class="ledger-badge ${isFlagged ? 'flagged' : 'clean'}">${isFlagged ? 'flagged' : 'clean'}</span>
+    </div>
+  `;
+  if (prepend) {
+    ledgerList.insertBefore(el, ledgerList.firstChild);
+  } else {
+    ledgerList.appendChild(el);
+  }
+}
+
+function updateLedgerCount() {
+  document.getElementById('ledger-count').textContent =
+    `${ledger.entries.length} ${ledger.entries.length === 1 ? 'entry' : 'entries'}`;
+}
+
+// ── STARTUP: open DB, load persisted ledger ──
+openDB().then(async d => {
+  db = d;
+  const saved = await dbGetAll();
+  if (saved.length > 0) {
+    // sort by seq, restore state
+    saved.sort((a, b) => a.seq - b.seq);
+    for (const entry of saved) {
+      ledger.entries.push(entry);
+      renderLedgerEntry(entry, false);  // append in order
+    }
+    const last = saved[saved.length - 1];
+    session.checkpointSeq = last.seq;
+    session.prevHash = last.sigHash;
+    ledger.projectName = last.projectName || 'Untitled Project';
+    document.getElementById('project-name').value = ledger.projectName;
+    updateLedgerCount();
+    showToast(`Ledger restored — ${saved.length} checkpoint${saved.length > 1 ? 's' : ''}`, 'ok', 3500);
+  }
+}).catch(err => {
+  console.warn('IndexedDB unavailable:', err);
+  showToast('Storage unavailable — ledger will not persist', 'warn', 4000);
+});
+
+// sync project name into ledger object
+document.getElementById('project-name').addEventListener('input', e => {
+  ledger.projectName = e.target.value;
+});
+
+// ── INITIAL STATE ──
+updateMonitor();
+addFlag('ok', 'Session started');
+editor.focus();
+</script>
+</body>
+</html>
